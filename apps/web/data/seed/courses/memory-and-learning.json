@@ -1,0 +1,37 @@
+{
+  "id": "course-memory-and-learning",
+  "title": "How Memory Sticks",
+  "description": "Two evidence-backed habits — spaced repetition and active recall — explained calmly with practical study routines.",
+  "source": "seeded",
+  "units": [
+    {
+      "id": "unit-retention-foundations",
+      "title": "Durable retention",
+      "description": "Understand why timed retrieval outperforms rereading and cramming.",
+      "concepts": [
+        {
+          "id": "concept-spaced-repetition",
+          "title": "Spaced repetition",
+          "summary": "Reviewing material at expanding intervals just before you would forget it."
+        },
+        {
+          "id": "concept-active-recall",
+          "title": "Active recall",
+          "summary": "Pulling an answer from memory instead of passively recognizing it on the page."
+        }
+      ],
+      "lessons": [
+        {
+          "id": "lesson-spaced-repetition",
+          "title": "Why spacing beats cramming",
+          "conceptIds": ["concept-spaced-repetition"]
+        },
+        {
+          "id": "lesson-active-recall",
+          "title": "Active recall over rereading",
+          "conceptIds": ["concept-active-recall"]
+        }
+      ]
+    }
+  ]
+}

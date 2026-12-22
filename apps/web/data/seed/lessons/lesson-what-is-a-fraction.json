@@ -1,0 +1,92 @@
+{
+  "id": "lesson-what-is-a-fraction",
+  "conceptId": "concept-numerator-denominator",
+  "title": "What is a fraction?",
+  "sections": [
+    {
+      "id": "s-intro",
+      "type": "intro",
+      "content": "A fraction represents equal parts of a whole. It is written with two whole numbers stacked around a bar: the top number is the numerator, and the bottom number is the denominator."
+    },
+    {
+      "id": "s-why",
+      "type": "why_it_matters",
+      "content": "Whole numbers cannot describe half a cup of flour, three quarters of an hour, or one fifth of a budget. Fractions let you name exact portions before you ever touch decimals or percentages."
+    },
+    {
+      "id": "s-example",
+      "type": "example",
+      "content": "Imagine a flatbread cut into 4 equal slices. If you take 3 slices, the denominator is 4 (equal slices in one whole flatbread) and the numerator is 3 (the slices you took). Together, you have 3/4 of the flatbread."
+    },
+    {
+      "id": "s-guided",
+      "type": "guided_practice",
+      "exercises": [
+        {
+          "id": "frac-1-guided-mcq",
+          "type": "mcq",
+          "prompt": "In the fraction 3/4, what does the denominator (4) tell you?",
+          "hint": "Start with the bottom number: how is the whole divided?",
+          "explanation": "The denominator tells you how many equal parts make up one complete whole.",
+          "options": [
+            { "id": "a", "text": "How many equal parts are selected" },
+            { "id": "b", "text": "How many equal parts make one whole" },
+            { "id": "c", "text": "The sum of the top and bottom numbers" }
+          ],
+          "correctOptionId": "b"
+        },
+        {
+          "id": "frac-1-guided-card",
+          "type": "flashcard",
+          "prompt": "Quick check: flip to confirm what the numerator names.",
+          "front": "Numerator",
+          "back": "The top number in a fraction: how many equal parts you are counting or selecting."
+        }
+      ]
+    },
+    {
+      "id": "s-test",
+      "type": "test",
+      "exercises": [
+        {
+          "id": "frac-1-test-tf",
+          "type": "true_false",
+          "prompt": "Evaluate this statement about 5/8.",
+          "statement": "In 5/8, the numerator is 5.",
+          "correctAnswer": true,
+          "explanation": "The numerator sits above the fraction bar, so in 5/8 it is 5."
+        },
+        {
+          "id": "frac-1-test-cloze",
+          "type": "cloze",
+          "prompt": "Complete the rule for reading any fraction.",
+          "text": "The {{top}} counts how many equal parts you have, and the {{bottom}} names how many equal parts form one whole.",
+          "blanks": [
+            { "id": "top", "answers": ["numerator"] },
+            { "id": "bottom", "answers": ["denominator"] }
+          ],
+          "hint": "Use the two vocabulary terms from the intro.",
+          "explanation": "Numerator is on top; denominator is on the bottom."
+        }
+      ]
+    },
+    {
+      "id": "s-feedback",
+      "type": "feedback",
+      "content": "Solid foundation. Whenever a fraction feels abstract, translate the denominator first (size of the equal pieces) and the numerator second (how many pieces you have)."
+    },
+    {
+      "id": "s-application",
+      "type": "application",
+      "content": "Look at a measuring cup, clock, or recipe today and name one fraction aloud by stating both its whole and its selected part.",
+      "exercises": [
+        {
+          "id": "frac-1-apply-reflect",
+          "type": "free_text",
+          "prompt": "Optional reflection: write one everyday fraction you encountered and what its denominator represents.",
+          "minLength": 10
+        }
+      ]
+    }
+  ]
+}

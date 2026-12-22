@@ -1,0 +1,78 @@
+{
+  "id": "lesson-active-recall",
+  "conceptId": "concept-active-recall",
+  "title": "Active recall over rereading",
+  "sections": [
+    {
+      "id": "s-intro",
+      "type": "intro",
+      "content": "Active recall means closing your notes and trying to produce the answer from memory before checking whether you got it right."
+    },
+    {
+      "id": "s-why",
+      "type": "why_it_matters",
+      "content": "Rereading creates a fluency illusion: text looks familiar on the page, so you assume you know it. Retrieving an idea without seeing it exposes real gaps immediately and reinforces the memory path."
+    },
+    {
+      "id": "s-example",
+      "type": "example",
+      "content": "Instead of highlighting a paragraph on photosynthesis three times, cover it and write one sentence answering: 'What goes in, and what comes out?' Then uncover the page to check only the missing detail."
+    },
+    {
+      "id": "s-guided",
+      "type": "guided_practice",
+      "exercises": [
+        {
+          "id": "mem-2-guided-card",
+          "type": "flashcard",
+          "prompt": "Try recalling the definition before flipping the card.",
+          "front": "What is the 'fluency illusion' when studying?",
+          "back": "Mistaking easy recognition while rereading for the ability to recall an idea without cues."
+        },
+        {
+          "id": "mem-2-guided-tf",
+          "type": "true_false",
+          "prompt": "Decide whether struggling briefly to recall is a good sign.",
+          "statement": "Effortful retrieval attempts generally strengthen memory more than effortless rereading.",
+          "correctAnswer": true,
+          "explanation": "That brief effort — sometimes called desirable difficulty — signals your brain to reinforce the pathway."
+        }
+      ]
+    },
+    {
+      "id": "s-test",
+      "type": "test",
+      "exercises": [
+        {
+          "id": "mem-2-test-case",
+          "type": "case_study",
+          "prompt": "Diagnose the study habit described below.",
+          "context": "Maya reads chapter 4 three times and highlights 40% of the sentences. When the quiz asks her to explain the main mechanism in her own words with a closed book, she stalls.",
+          "questions": [
+            {
+              "id": "q1",
+              "question": "Which passive habit fooled Maya into feeling prepared?",
+              "acceptedAnswers": ["rereading", "highlighting", "passive rereading"]
+            },
+            {
+              "id": "q2",
+              "question": "Which retrieval habit should replace one rereading pass?",
+              "acceptedAnswers": ["active recall", "self-testing", "retrieval practice"]
+            }
+          ],
+          "explanation": "Replacing a passive reread with a quick closed-book prompt reveals gaps while there is still time to fix them."
+        }
+      ]
+    },
+    {
+      "id": "s-feedback",
+      "type": "feedback",
+      "content": "Clean diagnosis. Teaching first and testing second works because retrieval is the exercise — not just the grade at the end."
+    },
+    {
+      "id": "s-application",
+      "type": "application",
+      "content": "After finishing the next article or chapter you read, close the tab and jot down three bullets from memory before checking back."
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "id": "lesson-html-semantics",
+  "conceptId": "concept-html-semantics",
+  "title": "Semantic HTML landmarks",
+  "sections": [
+    {
+      "id": "s-intro",
+      "type": "intro",
+      "content": "Semantic HTML uses elements named for their role — such as header, nav, main, article, and footer — instead of wrapping everything in anonymous div tags."
+    },
+    {
+      "id": "s-why",
+      "type": "why_it_matters",
+      "content": "Assistive tools, keyboard shortcuts, reader modes, and search engines rely on element meaning to navigate a page. Clear landmarks make the interface faster and calmer to use for everyone."
+    },
+    {
+      "id": "s-example",
+      "type": "example",
+      "content": "A lesson screen puts its site links inside <nav>, its primary reading column inside <main>, each self-contained lesson unit inside <article>, and its license notice inside <footer>."
+    },
+    {
+      "id": "s-guided",
+      "type": "guided_practice",
+      "exercises": [
+        {
+          "id": "web-1-guided-match",
+          "type": "matching",
+          "prompt": "Match each landmark element to the role it announces.",
+          "pairs": [
+            { "id": "p1", "left": "<nav>", "right": "Primary group of navigation links" },
+            { "id": "p2", "left": "<main>", "right": "Unique central content of the document" },
+            { "id": "p3", "left": "<footer>", "right": "Closing metadata, credits, or license links" }
+          ],
+          "explanation": "Landmarks give assistive technologies an instant outline of the page."
+        }
+      ]
+    },
+    {
+      "id": "s-test",
+      "type": "test",
+      "exercises": [
+        {
+          "id": "web-1-test-mcq",
+          "type": "mcq",
+          "prompt": "Which element is the best fit for the single button that submits a learner's answer?",
+          "options": [
+            { "id": "a", "text": "<div onClick={...}>" },
+            { "id": "b", "text": "<button type=\"submit\">" },
+            { "id": "c", "text": "<span className=\"btn\">" }
+          ],
+          "correctOptionId": "b",
+          "explanation": "A native <button> gives keyboard activation (Enter/Space), focus handling, and screen-reader role announcements automatically."
+        },
+        {
+          "id": "web-1-test-cloze",
+          "type": "cloze",
+          "prompt": "Fill in the landmark tag name (without angle brackets).",
+          "text": "Each document should wrap its unique primary content inside a single {{landmark}} element.",
+          "blanks": [
+            { "id": "landmark", "answers": ["main"] }
+          ],
+          "hint": "Think of the element screen readers use to skip repeated header links.",
+          "explanation": "The <main> landmark identifies the core content of the page."
+        }
+      ]
+    },
+    {
+      "id": "s-feedback",
+      "type": "feedback",
+      "content": "Good eye. Reach for native semantic elements first, and use generic divs only when grouping purely for layout."
+    },
+    {
+      "id": "s-application",
+      "type": "application",
+      "content": "Inspect one page you built or read today and count how many top-level sections use semantic landmarks rather than divs."
+    }
+  ]
+}
