@@ -1,0 +1,37 @@
+{
+  "id": "course-fractions-basics",
+  "title": "Fractions Basics",
+  "description": "A grounded introduction to parts of a whole, equivalent fractions, and comparing portions without guesswork.",
+  "source": "seeded",
+  "units": [
+    {
+      "id": "unit-fractions-intro",
+      "title": "Core fraction ideas",
+      "description": "Read numerators and denominators accurately and spot fractions that represent the same amount.",
+      "concepts": [
+        {
+          "id": "concept-numerator-denominator",
+          "title": "Numerator and denominator",
+          "summary": "The two parts of a fraction: equal parts selected over equal parts in the whole."
+        },
+        {
+          "id": "concept-equivalent-fractions",
+          "title": "Equivalent fractions",
+          "summary": "Scaling both parts of a fraction by the same nonzero factor keeps its value unchanged."
+        }
+      ],
+      "lessons": [
+        {
+          "id": "lesson-what-is-a-fraction",
+          "title": "What is a fraction?",
+          "conceptIds": ["concept-numerator-denominator"]
+        },
+        {
+          "id": "lesson-equivalent-fractions",
+          "title": "Equivalent fractions",
+          "conceptIds": ["concept-equivalent-fractions"]
+        }
+      ]
+    }
+  ]
+}

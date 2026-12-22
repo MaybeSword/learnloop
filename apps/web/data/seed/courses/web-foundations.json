@@ -1,0 +1,37 @@
+{
+  "id": "course-web-foundations",
+  "title": "Calm Web Foundations",
+  "description": "Essential HTML semantics and CSS layout geometry for building readable, accessible pages from first principles.",
+  "source": "seeded",
+  "units": [
+    {
+      "id": "unit-structure-and-space",
+      "title": "Structure and space",
+      "description": "Use meaningful document landmarks and predict how every box takes up space on screen.",
+      "concepts": [
+        {
+          "id": "concept-html-semantics",
+          "title": "Semantic HTML landmarks",
+          "summary": "Choosing elements by meaning so browsers, keyboards, and screen readers understand page structure."
+        },
+        {
+          "id": "concept-css-box-model",
+          "title": "The CSS box model",
+          "summary": "How content, padding, border, and margin combine to determine element size and spacing."
+        }
+      ],
+      "lessons": [
+        {
+          "id": "lesson-html-semantics",
+          "title": "Semantic HTML landmarks",
+          "conceptIds": ["concept-html-semantics"]
+        },
+        {
+          "id": "lesson-css-box-model",
+          "title": "Inside the CSS box model",
+          "conceptIds": ["concept-css-box-model"]
+        }
+      ]
+    }
+  ]
+}

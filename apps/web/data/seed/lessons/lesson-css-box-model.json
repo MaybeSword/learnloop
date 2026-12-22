@@ -1,0 +1,75 @@
+{
+  "id": "lesson-css-box-model",
+  "conceptId": "concept-css-box-model",
+  "title": "Inside the CSS box model",
+  "sections": [
+    {
+      "id": "s-intro",
+      "type": "intro",
+      "content": "Every HTML element renders as a rectangular box built from four concentric layers: content on the inside, then padding, then border, and finally margin on the outside."
+    },
+    {
+      "id": "s-why",
+      "type": "why_it_matters",
+      "content": "Unexpected wrapping or overflowing layouts almost always come from misjudging which layer adds space inside a box versus outside it. Knowing the box model makes spacing intentional."
+    },
+    {
+      "id": "s-example",
+      "type": "example",
+      "content": "On a card with a visible border: padding pushes the text inward from the border (keeping the card background behind the padding), while margin pushes neighboring cards away outside the border."
+    },
+    {
+      "id": "s-guided",
+      "type": "guided_practice",
+      "exercises": [
+        {
+          "id": "web-2-guided-order",
+          "type": "ordering",
+          "prompt": "Order the CSS box model layers from innermost to outermost.",
+          "items": [
+            { "id": "b-margin", "text": "Margin" },
+            { "id": "b-padding", "text": "Padding" },
+            { "id": "b-content", "text": "Content" },
+            { "id": "b-border", "text": "Border" }
+          ],
+          "correctOrder": ["b-content", "b-padding", "b-border", "b-margin"],
+          "explanation": "Content sits at the center, cushioned by padding, wrapped in a border, and separated from siblings by margin."
+        }
+      ]
+    },
+    {
+      "id": "s-test",
+      "type": "test",
+      "exercises": [
+        {
+          "id": "web-2-test-numeric",
+          "type": "numeric",
+          "prompt": "With default box-sizing (content-box), a box has width 200px, left+right padding 20px each, and left+right border 2px each. What is its rendered border-box width?",
+          "correctValue": 244,
+          "tolerance": 0,
+          "unit": "px",
+          "hint": "Add 200 + (20 * 2) + (2 * 2).",
+          "explanation": "Under content-box, padding and border add onto the declared width: 200 + 40 + 4 = 244px."
+        },
+        {
+          "id": "web-2-test-tf",
+          "type": "true_false",
+          "prompt": "Verify how margin behaves relative to background color.",
+          "statement": "An element's background color fills its margin area.",
+          "correctAnswer": false,
+          "explanation": "Margin is always transparent spacing outside the border; background fills content and padding."
+        }
+      ]
+    },
+    {
+      "id": "s-feedback",
+      "type": "feedback",
+      "content": "You have a reliable mental model for layout math. In modern stylesheets, border-box keeps declared widths predictable when padding changes."
+    },
+    {
+      "id": "s-application",
+      "type": "application",
+      "content": "When a card feels cramped, adjust padding first; when two cards sit too close together, adjust gap or margin."
+    }
+  ]
+}

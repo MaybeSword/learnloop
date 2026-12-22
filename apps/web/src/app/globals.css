@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-canvas: 246 243 238;
+  --color-surface: 255 255 255;
+  --color-surface-muted: 238 233 225;
+  --color-ink: 31 36 41;
+  --color-ink-muted: 92 100 109;
+  --color-line: 218 211 200;
+  --color-accent: 194 98 67;
+  --color-accent-soft: 246 230 223;
+  --color-accent-ink: 255 255 255;
+  --color-mineral: 47 111 115;
+  --color-mineral-soft: 224 238 239;
+  --color-ok: 36 122 86;
+  --color-ok-soft: 225 243 235;
+  --color-warn: 154 103 24;
+  --color-warn-soft: 249 239 216;
+  --color-err: 178 58 58;
+  --color-err-soft: 250 230 230;
+}
+
+.dark {
+  --color-canvas: 22 25 29;
+  --color-surface: 32 37 43;
+  --color-surface-muted: 42 48 56;
+  --color-ink: 236 232 225;
+  --color-ink-muted: 162 169 178;
+  --color-line: 54 61 70;
+  --color-accent: 224 131 99;
+  --color-accent-soft: 60 39 32;
+  --color-accent-ink: 22 25 29;
+  --color-mineral: 89 166 170;
+  --color-mineral-soft: 28 52 55;
+  --color-ok: 96 196 146;
+  --color-ok-soft: 24 52 40;
+  --color-warn: 234 190 98;
+  --color-warn-soft: 56 45 22;
+  --color-err: 234 128 128;
+  --color-err-soft: 60 28 28;
+}
+
+@layer base {
+  html {
+    background-color: rgb(var(--color-canvas));
+    color: rgb(var(--color-ink));
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: rgb(var(--color-canvas));
+    color: rgb(var(--color-ink));
+  }
+}
+
+.reduced-motion *,
+.reduced-motion *::before,
+.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
