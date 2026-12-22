@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import type { CourseSource, Lesson } from "@learnloop/schema";
 import { ExerciseCard } from "./ExerciseCard";
 import { computeTestScore, type GradeResult } from "@/lib/grading";
+import { advanceLessonFlow, getMissingSubmissions } from "@/lib/lessonFlow";
 import { SECTION_META, SOURCE_META } from "@/lib/lessonMeta";
 import { loadProgress, recordLessonCompletion, saveProgress } from "@/lib/progress";
 import { loadSettings } from "@/lib/settings";
@@ -47,6 +48,11 @@ export function LessonPlayer({
 
   const currentSection = lesson.sections[sectionIndex];
   const isLastSection = sectionIndex === lesson.sections.length - 1;
+  const missingSubmissions = useMemo(
+    () => getMissingSubmissions(currentSection, results),
+    [currentSection, results],
+  );
+  const canAdvance = missingSubmissions.length === 0;
 
   const testSection = useMemo(
     () => lesson.sections.find((section) => section.type === "test"),
@@ -71,7 +77,16 @@ export function LessonPlayer({
   }
 
   function handleContinue() {
-    if (isLastSection) {
+    const outcome = advanceLessonFlow(lesson, {
+      sectionIndex,
+      maxUnlockedIndex,
+      results,
+      completed: completedScore !== null,
+    });
+    if (!outcome.advanced) {
+      return;
+    }
+    if (outcome.state.completed) {
       const currentProgress = loadProgress();
       const updated = recordLessonCompletion(currentProgress, {
         lessonId: lesson.id,
@@ -82,9 +97,8 @@ export function LessonPlayer({
       setCompletedScore(testScoreSummary.score);
       return;
     }
-    const nextIndex = sectionIndex + 1;
-    setSectionIndex(nextIndex);
-    setMaxUnlockedIndex((prev) => Math.max(prev, nextIndex));
+    setSectionIndex(outcome.state.sectionIndex);
+    setMaxUnlockedIndex(outcome.state.maxUnlockedIndex);
   }
 
   function handleRestart() {
@@ -295,13 +309,25 @@ export function LessonPlayer({
           )}
         </div>
 
-        <button
-          type="button"
-          onClick={handleContinue}
-          className="rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-accent-ink transition-opacity hover:opacity-90"
-        >
-          {isLastSection ? "Finish lesson" : "Continue"}
-        </button>
+        <div className="flex flex-col items-end gap-1.5">
+          <button
+            type="button"
+            disabled={!canAdvance}
+            onClick={handleContinue}
+            className="rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-accent-ink transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-45"
+          >
+            {isLastSection ? "Finish lesson" : "Continue"}
+          </button>
+          {!canAdvance && (
+            <p role="status" aria-live="polite" className="text-xs text-ink-muted">
+              Submit{" "}
+              {missingSubmissions.length === 1
+                ? "the exercise above"
+                : `all ${missingSubmissions.length} exercises above`}{" "}
+              to {isLastSection ? "finish" : "continue"}.
+            </p>
+          )}
+        </div>
       </div>
     </div>
   );

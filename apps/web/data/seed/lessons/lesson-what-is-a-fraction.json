@@ -83,7 +83,7 @@
         {
           "id": "frac-1-apply-reflect",
           "type": "free_text",
-          "prompt": "Optional reflection: write one everyday fraction you encountered and what its denominator represents.",
+          "prompt": "Reflection: write one everyday fraction you encountered and what its denominator represents.",
           "minLength": 10
         }
       ]
