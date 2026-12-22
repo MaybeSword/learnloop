@@ -14,3 +14,4 @@ export * from "./tutor/prompts.js";
 export * from "./tutor/mock-tutor.js";
 export * from "./tutor/tutor-provider.js";
 export * from "./tutor/ollama-tutor-provider.js";
+export * from "./accuracy/index.js";
