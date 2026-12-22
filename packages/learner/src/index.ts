@@ -23,7 +23,7 @@ export function reviewConcept(event: Review, previous?: Progress): Progress {
   if (previous?.card.last_review && previous.card.last_review > now) {
     throw new RangeError("Out-of-order review");
   }
-  const current = previous?.card ?? createEmptyCard(now);
+  const current = previous?.card ?? createEmptyCard<Card>(now);
   const { card } = scheduler.next(current, now, ratings[grade]);
   return { learnerId, conceptId, card, mastery: ((previous?.mastery ?? 0) + evidence[grade]) / 2 };
 }
