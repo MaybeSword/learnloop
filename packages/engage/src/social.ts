@@ -98,6 +98,7 @@ export function declineChallenge(challenge: FriendChallenge): FriendChallenge {
 
 export function recordChallengeXp(challenge: FriendChallenge, learnerId: string, xp: number): FriendChallenge {
   if (challenge.status !== "active") return challenge;
+  if (learnerId !== challenge.fromLearnerId && learnerId !== challenge.toLearnerId) return challenge;
   const progress = { ...challenge.progress, [learnerId]: (challenge.progress[learnerId] ?? 0) + xp };
   const status: ChallengeStatus = Object.values(progress).some((v) => v >= challenge.targetXp)
     ? "completed"

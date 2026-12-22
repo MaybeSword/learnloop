@@ -57,4 +57,14 @@ describe("friend challenges", () => {
     const unchanged = recordChallengeXp(challenge, "l1", 60);
     expect(unchanged).toBe(challenge);
   });
+
+  it("ignores XP from a learner who is not a participant in the challenge", () => {
+    const optedIn = { ...defaultSocialPrivacy(), challengesEnabled: true };
+    let challenge = createChallenge("c1", "l1", "l2", 50, optedIn, optedIn);
+    challenge = acceptChallenge(challenge);
+    const unchanged = recordChallengeXp(challenge, "l3", 100);
+    expect(unchanged).toBe(challenge);
+    expect(unchanged.status).toBe("active");
+    expect(unchanged.progress).not.toHaveProperty("l3");
+  });
 });
