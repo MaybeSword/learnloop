@@ -17,13 +17,12 @@ function ExerciseBlock({
   const [answered, setAnswered] = useState(false);
 
   if (!isStubSupported(exercise)) {
-    // Falls back to a no-op pass for exercise types the lesson-engine
-    // branch (packages/ui/lesson) will eventually render.
-    if (!answered) {
-      setAnswered(true);
-      onAnswer(true);
-    }
-    return <Text style={{ fontStyle: "italic", color: "#888" }}>{exercise.prompt} (unsupported in stub)</Text>;
+    // Exercise types the lesson-engine branch (packages/ui/lesson) will
+    // eventually render. Shown as unanswered, never auto-credited: it is
+    // left out of the test score entirely, same as any skipped question.
+    return (
+      <Text style={{ fontStyle: "italic", color: "#888" }}>{exercise.prompt} (not supported yet)</Text>
+    );
   }
 
   if (exercise.type === "mcq") {
@@ -76,14 +75,23 @@ export default function LessonScreen() {
   const { progress, setProgress } = useProgress();
   const lesson = useMemo(() => loadSeedLesson(lessonId ?? ""), [lessonId]);
   const [sectionIndex, setSectionIndex] = useState(0);
-  const [testResults, setTestResults] = useState<boolean[]>([]);
+  // Keyed by exercise id, within the "test" section only; an unanswered or
+  // skipped (including not-yet-supported) exercise simply never gets an
+  // entry here, so it counts against the score, never as correct.
+  const [testAnswers, setTestAnswers] = useState<Record<string, boolean>>({});
 
   const section: LessonSection | undefined = lesson.sections[sectionIndex];
   const isLast = sectionIndex === lesson.sections.length - 1;
 
   async function finishLesson() {
     if (!progress) return;
-    const score = testResults.length === 0 ? 1 : testResults.filter(Boolean).length / testResults.length;
+    const testSection = lesson.sections.find((s) => s.type === "test");
+    const testExerciseIds =
+      testSection && "exercises" in testSection && testSection.exercises
+        ? testSection.exercises.map((exercise) => exercise.id)
+        : [];
+    const correctCount = testExerciseIds.filter((id) => testAnswers[id]).length;
+    const score = testExerciseIds.length === 0 ? 1 : correctCount / testExerciseIds.length;
     const updated = recordLessonCompleted(progress, lesson.id, lesson.conceptId, score);
     await setProgress(updated);
     router.replace({ pathname: "/completion", params: { lessonId: lesson.id, score: String(score) } });
@@ -110,7 +118,9 @@ export default function LessonScreen() {
               key={exercise.id}
               exercise={exercise}
               onAnswer={(correct) => {
-                if (section.type === "test") setTestResults((r) => [...r, correct]);
+                if (section.type === "test") {
+                  setTestAnswers((prev) => ({ ...prev, [exercise.id]: correct }));
+                }
               }}
             />
           ))}
