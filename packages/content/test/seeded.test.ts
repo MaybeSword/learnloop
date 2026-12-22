@@ -1,15 +1,20 @@
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { SeededContentProvider } from "../src/providers/seeded.js";
 import { LessonNotFoundError } from "../src/provider.js";
 
+const here = path.dirname(fileURLToPath(import.meta.url));
+const FIXTURE_SEED_ROOT = path.join(here, "fixtures", "seed");
+
 describe("SeededContentProvider", () => {
-  const provider = new SeededContentProvider();
+  const provider = new SeededContentProvider({ seedRoot: FIXTURE_SEED_ROOT });
 
   it("reports its source", () => {
     expect(provider.source).toBe("seeded");
   });
 
-  it("lists courses from content/seed/courses", async () => {
+  it("lists courses from its seed root", async () => {
     const slugs = await provider.listCourseSlugs();
     expect(slugs).toContain("fractions-basics");
   });
