@@ -1,0 +1,9 @@
+{
+  "name": "@learnloop/e2e",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "../node_modules/.bin/vitest run",
+    "lint": "../node_modules/.bin/eslint ."
+  }
+}
