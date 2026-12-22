@@ -1,0 +1,42 @@
+[
+  {
+    "id": "evt-1",
+    "learnerId": "learner-1",
+    "occurredAt": "2026-01-01T12:00:00.000Z",
+    "type": "lesson_started",
+    "lessonId": "lesson-what-is-a-fraction"
+  },
+  {
+    "id": "evt-2",
+    "learnerId": "learner-1",
+    "occurredAt": "2026-01-01T12:01:00.000Z",
+    "type": "exercise_answered",
+    "exerciseId": "ex-guided-1",
+    "lessonId": "lesson-what-is-a-fraction",
+    "correct": true,
+    "responseMs": 4200
+  },
+  {
+    "id": "evt-3",
+    "learnerId": "learner-1",
+    "occurredAt": "2026-01-01T12:05:00.000Z",
+    "type": "lesson_completed",
+    "lessonId": "lesson-what-is-a-fraction",
+    "score": 0.9
+  },
+  {
+    "id": "evt-4",
+    "learnerId": "learner-1",
+    "occurredAt": "2026-01-02T08:00:00.000Z",
+    "type": "concept_reviewed",
+    "conceptId": "concept-numerator-denominator",
+    "grade": 3
+  },
+  {
+    "id": "evt-5",
+    "learnerId": "learner-1",
+    "occurredAt": "2026-01-02T08:01:00.000Z",
+    "type": "streak_extended",
+    "streakLength": 2
+  }
+]
