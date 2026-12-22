@@ -93,6 +93,19 @@ describe("mathInputRenderer", () => {
     expect(badSyntax.message).toMatch(/parse|syntax/i);
   });
 
+  it("rejects submissions that are non-finite where the expected expression is finite", () => {
+    const identityExercise = {
+      id: "ex-math-identity",
+      type: "math_input" as const,
+      prompt: "Enter x.",
+      expectedExpression: "x",
+      tolerance: 0,
+    };
+    expect(mathInputRenderer.grade(identityExercise, "sqrt(x)^2").correct).toBe(false);
+    expect(mathInputRenderer.grade(identityExercise, "x + 1/0").correct).toBe(false);
+    expect(mathInputRenderer.grade(linearExercise, "4x + sqrt(-1)").correct).toBe(false);
+  });
+
   it("returns the hint", () => {
     expect(mathInputRenderer.getHint(linearExercise)).toBe(linearExercise.hint);
     expect(mathInputRenderer.getHint(quadraticExercise)).toBeUndefined();

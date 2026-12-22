@@ -376,8 +376,12 @@ function expressionsEquivalent(
     const submittedVal = evaluate(submittedAst, env);
     const expectedVal = evaluate(expectedAst, env);
 
-    if (!Number.isFinite(submittedVal) || !Number.isFinite(expectedVal)) {
+    if (!Number.isFinite(expectedVal)) {
       continue;
+    }
+
+    if (!Number.isFinite(submittedVal)) {
+      return false;
     }
 
     validPoints += 1;
