@@ -160,6 +160,22 @@ importers:
         specifier: ^2.0.0
         version: 2.1.9(@types/node@20.19.43)(lightningcss@1.19.0)(terser@5.51.4)
 
+  packages/engage:
+    dependencies:
+      '@learnloop/schema':
+        specifier: workspace:*
+        version: link:../schema
+    devDependencies:
+      '@vitest/coverage-v8':
+        specifier: 2.1.9
+        version: 2.1.9(vitest@2.1.9(@types/node@20.19.43)(lightningcss@1.19.0)(terser@5.51.4))
+      typescript:
+        specifier: ^5.5.0
+        version: 5.9.3
+      vitest:
+        specifier: ^2.0.0
+        version: 2.1.9(@types/node@20.19.43)(lightningcss@1.19.0)(terser@5.51.4)
+
   packages/learner:
     dependencies:
       '@learnloop/schema':
