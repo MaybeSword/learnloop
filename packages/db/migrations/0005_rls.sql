@@ -71,5 +71,5 @@ alter table lesson_concepts enable row level security;
 alter table lesson_concepts force row level security;
 create policy lesson_concepts_owner_rw on lesson_concepts
   for all
-  using (exists (select 1 from lessons l where l.id = lesson_concepts.lesson_id and l.learner_id = current_learner_id()))
-  with check (exists (select 1 from lessons l where l.id = lesson_concepts.lesson_id and l.learner_id = current_learner_id()));
+  using (exists (select 1 from lessons l where l.id = lesson_concepts.lesson_id and l.learner_id = current_learner_id()) and exists (select 1 from concepts c where c.id = lesson_concepts.concept_id and c.learner_id = current_learner_id()))
+  with check (exists (select 1 from lessons l where l.id = lesson_concepts.lesson_id and l.learner_id = current_learner_id()) and exists (select 1 from concepts c where c.id = lesson_concepts.concept_id and c.learner_id = current_learner_id()));

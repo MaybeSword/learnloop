@@ -7,7 +7,12 @@ credit, tier or payout table exists anywhere in this schema — see
 `learner_id` is denormalized onto every descendant of a course (not just its
 direct parent) so that every RLS policy (`migrations/0005_rls.sql`) is the
 single flat predicate `learner_id = current_learner_id()`, generated from
-`packages/db/src/rls-policies.ts`.
+`packages/db/src/rls-policies.ts`. Denormalization only holds if it can't
+drift from its parent, so `migrations/0006_ownership_integrity.sql` adds a
+`before insert or update` trigger per child table that rejects a row whose
+`learner_id` doesn't match its parent's (e.g. a unit claiming a course it
+doesn't belong to), and `lesson_concepts`' RLS policy independently checks
+both the lesson and the concept side rather than trusting that invariant alone.
 
 ```mermaid
 erDiagram

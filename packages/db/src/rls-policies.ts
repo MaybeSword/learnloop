@@ -30,8 +30,13 @@ export const LEARNER_SCOPED_TABLES: readonly LearnerScopedTable[] = [
  */
 export const LESSON_CONCEPTS_POLICY = {
   table: "lesson_concepts",
+  // Checked on both sides: migrations/0006_ownership_integrity.sql's trigger
+  // guarantees lesson_id and concept_id already share a learner, but the
+  // policy doesn't rely on that alone — it reverifies both legs itself, so
+  // a bypassed or missing trigger can't turn into an RLS bypass too.
   usingSql: (currentLearnerIdExpr: string) =>
-    `exists (select 1 from lessons l where l.id = lesson_concepts.lesson_id and l.learner_id = ${currentLearnerIdExpr})`,
+    `exists (select 1 from lessons l where l.id = lesson_concepts.lesson_id and l.learner_id = ${currentLearnerIdExpr})` +
+    ` and exists (select 1 from concepts c where c.id = lesson_concepts.concept_id and c.learner_id = ${currentLearnerIdExpr})`,
 };
 
 export function policyUsingSql(t: LearnerScopedTable, currentLearnerIdExpr: string): string {

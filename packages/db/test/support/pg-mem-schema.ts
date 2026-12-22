@@ -12,11 +12,15 @@ function readMigration(file: string): string {
 }
 
 /**
- * pg-mem doesn't implement `create extension`, `auth.uid()`, or RLS syntax
- * (`enable row level security` / `create policy`), so this strips those and
- * loads everything else: the real table/enum/index DDL from migrations
- * 0002-0003, plus a stub `current_learner_id()` driven by a session GUC
- * instead of `auth.uid()`, mirroring what migrations/0004 does in Supabase.
+ * pg-mem doesn't implement `create extension`, `auth.uid()`, RLS syntax
+ * (`enable row level security` / `create policy`), or `language plpgsql`
+ * functions/triggers (all verified empirically) — so this loads only the
+ * real table/enum/index DDL from migrations 0002-0003. 0004 (the
+ * current_learner_id() function), 0005 (RLS policies) and 0006 (ownership
+ * triggers) are exercised in test/rls.test.ts and test/schema.test.ts
+ * against hand-matched equivalents instead; see their comments for how and
+ * for the gap that leaves (no test runs CREATE POLICY or a plpgsql trigger
+ * itself — that needs a real Postgres/Supabase).
  */
 export function buildTestDb(): IMemoryDb {
   // autoCreateForeignKeyIndices is left off: migrations/0003_indexes.sql

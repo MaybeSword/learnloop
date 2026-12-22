@@ -69,6 +69,35 @@ describe("schema DDL (migrations 0002-0003 loaded into pg-mem)", () => {
     ).toThrow();
   });
 
+  it("detects a unit whose learner_id doesn't match its course's learner_id", () => {
+    // migrations/0006_ownership_integrity.sql's trigger rejects this at
+    // insert time in real Postgres; pg-mem can't parse `language plpgsql`
+    // triggers (verified empirically), so it can't run that trigger here.
+    // This instead runs the same mismatch check as a plain audit query,
+    // proving the query correctly flags the row the trigger would have
+    // blocked — not a substitute for testing the trigger itself, which
+    // needs a real Postgres (see test/rls.test.ts's header for the
+    // equivalent, stated gap on the RLS side).
+    const db = buildTestDb();
+    db.public.none(`
+      insert into learners (id) values
+        ('11111111-1111-1111-1111-111111111111'),
+        ('22222222-2222-2222-2222-222222222222');
+      insert into courses (id, learner_id, title, source)
+        values ('c1', '11111111-1111-1111-1111-111111111111', 'A''s course', 'seeded');
+      -- pg-mem runs no trigger, so this mismatched row (learner_id is B,
+      -- course_id belongs to A) is accepted here, unlike in real Postgres.
+      insert into units (id, course_id, learner_id, title, position)
+        values ('u1', 'c1', '22222222-2222-2222-2222-222222222222', 'mismatched unit', 0);
+    `);
+    const mismatches = db.public.many(`
+      select units.id from units
+      join courses on courses.id = units.course_id
+      where units.learner_id <> courses.learner_id
+    `);
+    expect(mismatches).toEqual([{ id: "u1" }]);
+  });
+
   it("enforces one unit per course position and one lesson per unit position", () => {
     const db = buildTestDb();
     db.public.none(`
