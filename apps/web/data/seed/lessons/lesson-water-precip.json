@@ -1,0 +1,131 @@
+{
+  "id": "lesson-water-precip",
+  "conceptId": "concept-water-precip",
+  "title": "Precipitation and runoff",
+  "sections": [
+    {
+      "id": "s1",
+      "type": "intro",
+      "content": "When cloud droplets join together and become heavy, they fall as precipitation: rain, snow, sleet or hail. Water then flows over land as runoff or soaks in."
+    },
+    {
+      "id": "s2",
+      "type": "why_it_matters",
+      "content": "Precipitation refills rivers, lakes and groundwater that people depend on, so the cycle keeps fresh water moving."
+    },
+    {
+      "id": "s3",
+      "type": "example",
+      "content": "After a storm, rain runs down a hill into a stream. Some water soaks into the ground and feeds groundwater, while the rest reaches a river and eventually the sea."
+    },
+    {
+      "id": "s4",
+      "type": "guided_practice",
+      "exercises": [
+        {
+          "id": "wc-g3",
+          "type": "mcq",
+          "prompt": "Which of these is a form of precipitation?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Evaporation"
+            },
+            {
+              "id": "b",
+              "text": "Snow"
+            },
+            {
+              "id": "c",
+              "text": "Transpiration"
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Rain, snow, sleet and hail are precipitation."
+        },
+        {
+          "id": "wc-g4",
+          "type": "ordering",
+          "prompt": "Put these water cycle steps in order.",
+          "items": [
+            {
+              "id": "i1",
+              "text": "Evaporation from the ocean"
+            },
+            {
+              "id": "i2",
+              "text": "Condensation into clouds"
+            },
+            {
+              "id": "i3",
+              "text": "Precipitation as rain"
+            },
+            {
+              "id": "i4",
+              "text": "Runoff into rivers"
+            }
+          ],
+          "correctOrder": [
+            "i1",
+            "i2",
+            "i3",
+            "i4"
+          ],
+          "explanation": "Water evaporates, condenses, falls as precipitation, then runs off."
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "type": "test",
+      "exercises": [
+        {
+          "id": "wc-t4",
+          "type": "true_false",
+          "prompt": "True or false?",
+          "statement": "Runoff is water flowing over the land back toward lakes and oceans.",
+          "correctAnswer": true,
+          "explanation": "Runoff moves surface water downhill and into bodies of water."
+        },
+        {
+          "id": "wc-t5",
+          "type": "mcq",
+          "prompt": "What is water that soaks into the ground called?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Runoff"
+            },
+            {
+              "id": "b",
+              "text": "Groundwater"
+            },
+            {
+              "id": "c",
+              "text": "Vapor"
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Water that soaks in becomes groundwater."
+        },
+        {
+          "id": "wc-t6",
+          "type": "flashcard",
+          "prompt": "Recall the meaning, then check.",
+          "front": "Precipitation",
+          "back": "Water falling from clouds as rain, snow, sleet or hail."
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "type": "feedback",
+      "content": "Clouds release precipitation, which becomes runoff or groundwater. The water cycle keeps repeating with the same water."
+    },
+    {
+      "id": "s7",
+      "type": "application",
+      "content": "Next time it rains, watch where the water goes: a gutter, a puddle, the soil. Note which of these water is most likely to reach a river."
+    }
+  ]
+}

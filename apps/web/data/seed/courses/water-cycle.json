@@ -1,0 +1,41 @@
+{
+  "id": "course-water-cycle",
+  "title": "The Water Cycle",
+  "description": "How water moves from oceans to clouds to rain and back again.",
+  "source": "seeded",
+  "units": [
+    {
+      "id": "unit-water",
+      "title": "Moving water",
+      "description": "Evaporation, condensation, precipitation and runoff.",
+      "concepts": [
+        {
+          "id": "concept-water-evap",
+          "title": "Evaporation and condensation",
+          "summary": "The sun turns liquid water into vapor, which cools and forms clouds."
+        },
+        {
+          "id": "concept-water-precip",
+          "title": "Precipitation and runoff",
+          "summary": "Water falls from clouds and flows back to lakes and oceans."
+        }
+      ],
+      "lessons": [
+        {
+          "id": "lesson-water-evap",
+          "title": "Evaporation and condensation",
+          "conceptIds": [
+            "concept-water-evap"
+          ]
+        },
+        {
+          "id": "lesson-water-precip",
+          "title": "Precipitation and runoff",
+          "conceptIds": [
+            "concept-water-precip"
+          ]
+        }
+      ]
+    }
+  ]
+}

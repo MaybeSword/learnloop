@@ -1,0 +1,123 @@
+{
+  "id": "lesson-photo-chloroplast",
+  "conceptId": "concept-photo-chloroplast",
+  "title": "Chloroplasts: the solar panels of leaves",
+  "sections": [
+    {
+      "id": "s1",
+      "type": "intro",
+      "content": "Inside leaf cells are chloroplasts. They contain chlorophyll, the green pigment that absorbs light, mainly red and blue."
+    },
+    {
+      "id": "s2",
+      "type": "why_it_matters",
+      "content": "Knowing where photosynthesis happens explains why leaves are green and why most of the work is done in the leaves."
+    },
+    {
+      "id": "s3",
+      "type": "example",
+      "content": "Chlorophyll reflects green light back to your eyes, which is why leaves look green. The absorbed light energy is stored in sugar molecules."
+    },
+    {
+      "id": "s4",
+      "type": "guided_practice",
+      "exercises": [
+        {
+          "id": "ph-g3",
+          "type": "mcq",
+          "prompt": "What pigment captures light in a chloroplast?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Chlorophyll"
+            },
+            {
+              "id": "b",
+              "text": "Glucose"
+            },
+            {
+              "id": "c",
+              "text": "Starch"
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Chlorophyll absorbs light energy."
+        },
+        {
+          "id": "ph-g4",
+          "type": "matching",
+          "prompt": "Match each part to its job.",
+          "pairs": [
+            {
+              "id": "p1",
+              "left": "Chloroplast",
+              "right": "Site of photosynthesis"
+            },
+            {
+              "id": "p2",
+              "left": "Stomata",
+              "right": "Pores that let gases in and out"
+            },
+            {
+              "id": "p3",
+              "left": "Roots",
+              "right": "Take up water from the soil"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "type": "test",
+      "exercises": [
+        {
+          "id": "ph-t4",
+          "type": "mcq",
+          "prompt": "Why are most leaves green?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Chlorophyll reflects green light"
+            },
+            {
+              "id": "b",
+              "text": "Leaves store green sugar"
+            },
+            {
+              "id": "c",
+              "text": "Water is green"
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Chlorophyll absorbs red and blue light and reflects green."
+        },
+        {
+          "id": "ph-t5",
+          "type": "true_false",
+          "prompt": "True or false?",
+          "statement": "Chloroplasts are found only in animal cells.",
+          "correctAnswer": false,
+          "explanation": "Chloroplasts are found in plant and algae cells, not animal cells."
+        },
+        {
+          "id": "ph-t6",
+          "type": "flashcard",
+          "prompt": "Recall the meaning, then check.",
+          "front": "Chloroplast",
+          "back": "The organelle where photosynthesis takes place, containing chlorophyll."
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "type": "feedback",
+      "content": "The chloroplast is the working part of the leaf. Chlorophyll is what makes it green and able to capture light."
+    },
+    {
+      "id": "s7",
+      "type": "application",
+      "content": "Hold a leaf up to a lamp. Notice which light passes through and which colours look strongest. Write down one thing you noticed."
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "course-python-variables",
+  "title": "Python Variables and Types",
+  "description": "Store values with names, and understand the basic types Python uses.",
+  "source": "seeded",
+  "units": [
+    {
+      "id": "unit-py",
+      "title": "First steps in Python",
+      "description": "Variables, assignment and types.",
+      "concepts": [
+        {
+          "id": "concept-py-variables",
+          "title": "Storing values in variables",
+          "summary": "A variable is a name that refers to a value you can reuse and change."
+        },
+        {
+          "id": "concept-py-types",
+          "title": "Basic data types",
+          "summary": "Python values have types: int, float, str and bool."
+        }
+      ],
+      "lessons": [
+        {
+          "id": "lesson-py-variables",
+          "title": "Storing values in variables",
+          "conceptIds": [
+            "concept-py-variables"
+          ]
+        },
+        {
+          "id": "lesson-py-types",
+          "title": "Numbers, text and true or false",
+          "conceptIds": [
+            "concept-py-types"
+          ]
+        }
+      ]
+    }
+  ]
+}

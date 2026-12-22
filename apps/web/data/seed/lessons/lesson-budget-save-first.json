@@ -1,0 +1,126 @@
+{
+  "id": "lesson-budget-save-first",
+  "conceptId": "concept-budget-saving",
+  "title": "Pay yourself first",
+  "sections": [
+    {
+      "id": "s1",
+      "type": "intro",
+      "content": "Paying yourself first means moving a fixed amount to savings as soon as income arrives, before you spend anything else."
+    },
+    {
+      "id": "s2",
+      "type": "why_it_matters",
+      "content": "Saving what is left after spending often leaves nothing. Saving first turns saving into a habit you do not have to remember."
+    },
+    {
+      "id": "s3",
+      "type": "example",
+      "content": "Ben earns 2,000 and decides to save 200 on payday. He then lives on the remaining 1,800. Over a year that is 2,400 saved without any decisions each month."
+    },
+    {
+      "id": "s4",
+      "type": "guided_practice",
+      "exercises": [
+        {
+          "id": "bu-g3",
+          "type": "mcq",
+          "prompt": "When should the savings amount be moved?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Only if money is left at month end"
+            },
+            {
+              "id": "b",
+              "text": "As soon as income arrives"
+            },
+            {
+              "id": "c",
+              "text": "Once a year"
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Paying yourself first means saving at the start of the month."
+        },
+        {
+          "id": "bu-g4",
+          "type": "ordering",
+          "prompt": "Put these steps in the order that pays yourself first.",
+          "items": [
+            {
+              "id": "i1",
+              "text": "Income arrives"
+            },
+            {
+              "id": "i2",
+              "text": "Move a fixed amount to savings"
+            },
+            {
+              "id": "i3",
+              "text": "Pay bills and spend the rest"
+            }
+          ],
+          "correctOrder": [
+            "i1",
+            "i2",
+            "i3"
+          ],
+          "explanation": "Saving happens right after income arrives, before spending."
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "type": "test",
+      "exercises": [
+        {
+          "id": "bu-t4",
+          "type": "true_false",
+          "prompt": "True or false?",
+          "statement": "Saving what is left at the end of the month is the same as paying yourself first.",
+          "correctAnswer": false,
+          "explanation": "Paying yourself first means saving before spending."
+        },
+        {
+          "id": "bu-t5",
+          "type": "mcq",
+          "prompt": "Why does paying yourself first work well?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It removes the need to decide each month"
+            },
+            {
+              "id": "b",
+              "text": "It earns interest by law"
+            },
+            {
+              "id": "c",
+              "text": "It avoids all bills"
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "The savings happen automatically, so they do not depend on willpower."
+        },
+        {
+          "id": "bu-t6",
+          "type": "flashcard",
+          "prompt": "Recall the meaning, then check.",
+          "front": "Emergency fund",
+          "back": "Savings kept for unexpected costs like a repair or a medical bill."
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "type": "feedback",
+      "content": "Pay yourself first: move savings when money arrives, then manage the rest. The habit matters more than the amount at the start."
+    },
+    {
+      "id": "s7",
+      "type": "application",
+      "content": "Choose a small fixed amount, such as 20, and plan to move it to a separate account on your next payday."
+    }
+  ]
+}

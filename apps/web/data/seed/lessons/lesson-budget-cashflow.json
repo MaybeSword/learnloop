@@ -1,0 +1,126 @@
+{
+  "id": "lesson-budget-cashflow",
+  "conceptId": "concept-budget-cashflow",
+  "title": "Income minus expenses",
+  "sections": [
+    {
+      "id": "s1",
+      "type": "intro",
+      "content": "A budget is a plan for money. Start by listing every money coming in and every money going out over one month."
+    },
+    {
+      "id": "s2",
+      "type": "why_it_matters",
+      "content": "Most money problems come from not knowing the monthly gap between income and spending. A simple list makes that gap visible."
+    },
+    {
+      "id": "s3",
+      "type": "example",
+      "content": "Ana earns 2,000 a month after tax. Rent is 900, food 300, transport 120 and phone 40. Her total expenses are 1,360, so she has 640 left over each month."
+    },
+    {
+      "id": "s4",
+      "type": "guided_practice",
+      "exercises": [
+        {
+          "id": "bu-g1",
+          "type": "mcq",
+          "prompt": "Income is 2,000 and expenses are 1,500. What is left over?",
+          "options": [
+            {
+              "id": "a",
+              "text": "500"
+            },
+            {
+              "id": "b",
+              "text": "3,500"
+            },
+            {
+              "id": "c",
+              "text": "1,500"
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Left over = income minus expenses = 2,000 minus 1,500 = 500."
+        },
+        {
+          "id": "bu-g2",
+          "type": "true_false",
+          "prompt": "True or false?",
+          "statement": "A budget only needs to list big expenses like rent.",
+          "correctAnswer": false,
+          "explanation": "Small recurring costs add up, so a useful budget lists every regular expense."
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "type": "test",
+      "exercises": [
+        {
+          "id": "bu-t1",
+          "type": "mcq",
+          "prompt": "Which of these is an expense?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Salary"
+            },
+            {
+              "id": "b",
+              "text": "Groceries"
+            },
+            {
+              "id": "c",
+              "text": "Interest from savings"
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Salary and interest are money coming in; groceries are money going out."
+        },
+        {
+          "id": "bu-t2",
+          "type": "cloze",
+          "prompt": "Fill in the blanks.",
+          "text": "Money left after expenses equals ___ minus ___.",
+          "blanks": [
+            {
+              "id": "b1",
+              "answers": [
+                "income"
+              ]
+            },
+            {
+              "id": "b2",
+              "answers": [
+                "expenses",
+                "spending"
+              ]
+            }
+          ],
+          "explanation": "Left over money is income minus expenses."
+        },
+        {
+          "id": "bu-t3",
+          "type": "short_answer",
+          "prompt": "What do you call money coming into your household each month?",
+          "acceptedAnswers": [
+            "income"
+          ],
+          "caseSensitive": false,
+          "explanation": "Income is money coming in."
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "type": "feedback",
+      "content": "A budget is a simple subtraction you repeat every month. Income minus expenses is what you can save or spend freely."
+    },
+    {
+      "id": "s7",
+      "type": "application",
+      "content": "Write down last month's income and every expense you can remember. Find the difference and note the biggest expense."
+    }
+  ]
+}

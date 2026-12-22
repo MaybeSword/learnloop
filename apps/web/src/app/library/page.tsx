@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { CourseCatalog, type CatalogCourseCardData } from "@/components/CourseCatalog";
 import { getAllCourseSummaries } from "@/lib/seed";
 
@@ -39,6 +40,14 @@ export default async function LibraryPage() {
           </code>
           . No network calls, accounts, or billing.
         </p>
+        <div className="flex flex-wrap gap-3 pt-2">
+          <Link href="/add-course/" className="rounded-md bg-mineral px-4 py-2 text-sm font-medium text-white hover:opacity-90">
+            Add a course
+          </Link>
+          <Link href="/prompt/" className="rounded-md border border-line bg-surface px-4 py-2 text-sm font-medium text-ink hover:border-mineral">
+            Make a course with a chatbot
+          </Link>
+        </div>
       </header>
 
       <CourseCatalog courses={courses} heading="All courses" showStats />

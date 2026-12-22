@@ -42,6 +42,12 @@ export default async function HomePage() {
                 Browse all lessons
               </Link>
               <Link
+                href="/add-course/"
+                className="rounded-lg border border-line bg-surface px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-mineral"
+              >
+                Add your own course
+              </Link>
+              <Link
                 href="/settings/"
                 className="rounded-lg border border-line bg-surface-muted px-4 py-2 text-sm font-medium text-ink hover:border-ink/30"
               >

@@ -1,0 +1,122 @@
+{
+  "id": "lesson-py-variables",
+  "conceptId": "concept-py-variables",
+  "title": "Storing values in variables",
+  "sections": [
+    {
+      "id": "s1",
+      "type": "intro",
+      "content": "A variable gives a value a name. In Python you write name = value, and the = sign means store this value under this name."
+    },
+    {
+      "id": "s2",
+      "type": "why_it_matters",
+      "content": "Variables let a program remember and reuse information, so you do not repeat the same number or text everywhere."
+    },
+    {
+      "id": "s3",
+      "type": "example",
+      "content": "score = 10 stores 10 in score. Then score = score + 5 reads the old value, adds 5, and stores 15 back in score. Printing score now shows 15."
+    },
+    {
+      "id": "s4",
+      "type": "guided_practice",
+      "exercises": [
+        {
+          "id": "py-g1",
+          "type": "mcq",
+          "prompt": "After x = 3, what is x + 4?",
+          "options": [
+            {
+              "id": "a",
+              "text": "34"
+            },
+            {
+              "id": "b",
+              "text": "7"
+            },
+            {
+              "id": "c",
+              "text": "4"
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "x holds 3, and 3 + 4 is 7. The text 34 would only appear if x were a string."
+        },
+        {
+          "id": "py-g2",
+          "type": "true_false",
+          "prompt": "True or false?",
+          "statement": "In Python, = compares two values to see if they are equal.",
+          "correctAnswer": false,
+          "explanation": "A single = stores a value; == compares values."
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "type": "test",
+      "exercises": [
+        {
+          "id": "py-t1",
+          "type": "mcq",
+          "prompt": "Which line stores the text Maya in a variable called name?",
+          "options": [
+            {
+              "id": "a",
+              "text": "name == 'Maya'"
+            },
+            {
+              "id": "b",
+              "text": "name = 'Maya'"
+            },
+            {
+              "id": "c",
+              "text": "'Maya' = name"
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "A single = assigns; the value goes on the right, the name on the left."
+        },
+        {
+          "id": "py-t2",
+          "type": "cloze",
+          "prompt": "Fill in the blanks.",
+          "text": "To change a variable, you assign it a new value using the ___ sign.",
+          "blanks": [
+            {
+              "id": "b1",
+              "answers": [
+                "=",
+                "equals"
+              ]
+            }
+          ],
+          "explanation": "Assignment uses a single equals sign."
+        },
+        {
+          "id": "py-t3",
+          "type": "short_answer",
+          "prompt": "What symbol checks whether two values are equal in Python?",
+          "acceptedAnswers": [
+            "==",
+            "double equals",
+            "double equal"
+          ],
+          "caseSensitive": false,
+          "explanation": "Use == to compare values."
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "type": "feedback",
+      "content": "Variables are named boxes for values. Use = to store, and read the name later to use the value."
+    },
+    {
+      "id": "s7",
+      "type": "application",
+      "content": "Write a three-line Python program that stores your age in a variable, adds one, and prints the result. Run it if you can, or write it on paper."
+    }
+  ]
+}

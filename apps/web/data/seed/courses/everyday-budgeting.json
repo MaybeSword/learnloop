@@ -1,0 +1,41 @@
+{
+  "id": "course-everyday-budgeting",
+  "title": "Everyday Budgeting",
+  "description": "Track money coming in and going out, and save first so the plan actually works.",
+  "source": "seeded",
+  "units": [
+    {
+      "id": "unit-budget",
+      "title": "Money basics",
+      "description": "A simple monthly budget and saving first.",
+      "concepts": [
+        {
+          "id": "concept-budget-cashflow",
+          "title": "Income and expenses",
+          "summary": "A budget compares what comes in with what goes out each month."
+        },
+        {
+          "id": "concept-budget-saving",
+          "title": "Paying yourself first",
+          "summary": "Saving a fixed amount first makes saving automatic rather than leftover."
+        }
+      ],
+      "lessons": [
+        {
+          "id": "lesson-budget-cashflow",
+          "title": "Income minus expenses",
+          "conceptIds": [
+            "concept-budget-cashflow"
+          ]
+        },
+        {
+          "id": "lesson-budget-save-first",
+          "title": "Pay yourself first",
+          "conceptIds": [
+            "concept-budget-saving"
+          ]
+        }
+      ]
+    }
+  ]
+}

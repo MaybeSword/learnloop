@@ -1,0 +1,41 @@
+{
+  "id": "course-photosynthesis-basics",
+  "title": "Photosynthesis Basics",
+  "description": "How plants turn light, water and air into food, and where in the leaf it happens.",
+  "source": "seeded",
+  "units": [
+    {
+      "id": "unit-photo",
+      "title": "How plants feed themselves",
+      "description": "The inputs, outputs and location of photosynthesis.",
+      "concepts": [
+        {
+          "id": "concept-photo-inputs",
+          "title": "What plants need to make food",
+          "summary": "Light, water and carbon dioxide are the inputs of photosynthesis."
+        },
+        {
+          "id": "concept-photo-chloroplast",
+          "title": "Where photosynthesis happens",
+          "summary": "Chloroplasts in leaf cells hold the chlorophyll that captures light."
+        }
+      ],
+      "lessons": [
+        {
+          "id": "lesson-photo-inputs",
+          "title": "Light, water and carbon dioxide",
+          "conceptIds": [
+            "concept-photo-inputs"
+          ]
+        },
+        {
+          "id": "lesson-photo-chloroplast",
+          "title": "Chloroplasts: the solar panels of leaves",
+          "conceptIds": [
+            "concept-photo-chloroplast"
+          ]
+        }
+      ]
+    }
+  ]
+}

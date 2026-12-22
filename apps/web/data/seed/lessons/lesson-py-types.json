@@ -1,0 +1,109 @@
+{
+  "id": "lesson-py-types",
+  "conceptId": "concept-py-types",
+  "title": "Numbers, text and true or false",
+  "sections": [
+    {
+      "id": "s1",
+      "type": "intro",
+      "content": "Python values have a type. Whole numbers are int, decimal numbers are float, text is str, and True or False is bool."
+    },
+    {
+      "id": "s2",
+      "type": "why_it_matters",
+      "content": "Knowing the type tells you what you can do with a value. You can add two numbers, but adding a number to text needs care."
+    },
+    {
+      "id": "s3",
+      "type": "example",
+      "content": "age = 30 is an int, price = 4.5 is a float, city = 'Lima' is a str, and is_open = True is a bool. The function type(age) returns int."
+    },
+    {
+      "id": "s4",
+      "type": "guided_practice",
+      "exercises": [
+        {
+          "id": "py-g3",
+          "type": "mcq",
+          "prompt": "What type is 4.5?",
+          "options": [
+            {
+              "id": "a",
+              "text": "int"
+            },
+            {
+              "id": "b",
+              "text": "float"
+            },
+            {
+              "id": "c",
+              "text": "str"
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Numbers with a decimal point are floats."
+        },
+        {
+          "id": "py-g4",
+          "type": "true_false",
+          "prompt": "True or false?",
+          "statement": "The value 'True' with quotes is a bool.",
+          "correctAnswer": false,
+          "explanation": "Quotes make it text (str). Without quotes, True is a bool."
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "type": "test",
+      "exercises": [
+        {
+          "id": "py-t4",
+          "type": "mcq",
+          "prompt": "What is the type of 'hello'?",
+          "options": [
+            {
+              "id": "a",
+              "text": "str"
+            },
+            {
+              "id": "b",
+              "text": "int"
+            },
+            {
+              "id": "c",
+              "text": "bool"
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Text in quotes is a string."
+        },
+        {
+          "id": "py-t5",
+          "type": "true_false",
+          "prompt": "True or false?",
+          "statement": "int('5') + 1 gives the number 6.",
+          "correctAnswer": true,
+          "explanation": "int('5') converts the text to 5, then adding 1 gives 6."
+        },
+        {
+          "id": "py-t6",
+          "type": "flashcard",
+          "prompt": "Recall the meaning, then check.",
+          "front": "float",
+          "back": "A number with a decimal point, such as 3.14."
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "type": "feedback",
+      "content": "Each value has a type. Check the type with type() when a result surprises you."
+    },
+    {
+      "id": "s7",
+      "type": "application",
+      "content": "Predict the type of each of these before running them: 7, 7.0, '7', True. Then check with type() if you can."
+    }
+  ]
+}

@@ -42,11 +42,26 @@ function zodErrors(error: ErrorLike, label: string): string[] {
 }
 
 /**
+ * Chatbots often wrap the answer in a code fence (```json ... ```) or add a
+ * sentence before and after it. Pull out the JSON object in either case.
+ */
+export function extractJsonText(text: string): string {
+  const fence = text.match(/```(?:json|JSON)?\s*\n?([\s\S]*?)```/);
+  const body = fence && fence[1] !== undefined ? fence[1] : text;
+  const first = body.indexOf("{");
+  const last = body.lastIndexOf("}");
+  if (first !== -1 && last > first) {
+    return body.slice(first, last + 1).trim();
+  }
+  return body.trim();
+}
+
+/**
  * Checks pasted text from a chatbot. Returns plain-language errors that a
  * non-technical person can act on. Never throws.
  */
 export function parseCourseBundle(text: string, now: Date = new Date()): ImportResult {
-  const trimmed = text.trim();
+  const trimmed = extractJsonText(text);
   if (trimmed.length === 0) {
     return { ok: false, errors: ["The box is empty. Paste the answer from your chatbot here."] };
   }

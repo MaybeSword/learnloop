@@ -61,6 +61,25 @@ describe("parseCourseBundle", () => {
   });
 });
 
+describe("chatbot wrapping", () => {
+  const json = JSON.stringify(validBundle, null, 2);
+
+  it("accepts the answer inside a json code fence", () => {
+    const result = parseCourseBundle("Here is your course:\n```json\n" + json + "\n```\nEnjoy!");
+    expect(result.ok).toBe(true);
+  });
+
+  it("accepts the answer with plain sentences around it", () => {
+    const result = parseCourseBundle("Sure! " + json + " Let me know if you want changes.");
+    expect(result.ok).toBe(true);
+  });
+
+  it("still rejects text that has no JSON in it", () => {
+    const result = parseCourseBundle("Sorry, I cannot make a course right now.");
+    expect(result.ok).toBe(false);
+  });
+});
+
 describe("parseImportedList", () => {
   it("drops stored entries that no longer validate", () => {
     const good = { course, lessons, importedAt: "2026-01-01T00:00:00.000Z" };

@@ -1,0 +1,128 @@
+{
+  "id": "lesson-water-evap",
+  "conceptId": "concept-water-evap",
+  "title": "Evaporation and condensation",
+  "sections": [
+    {
+      "id": "s1",
+      "type": "intro",
+      "content": "Water on the surface of oceans, lakes and rivers is warmed by the sun. Some of it evaporates into water vapor, an invisible gas in the air."
+    },
+    {
+      "id": "s2",
+      "type": "why_it_matters",
+      "content": "These two steps move water from the surface into the sky. Without them, there would be no clouds or rain."
+    },
+    {
+      "id": "s3",
+      "type": "example",
+      "content": "A puddle shrinks on a sunny day because water molecules escape into the air as vapor. Later, that vapor cools high in the sky and condenses into tiny droplets that form a cloud."
+    },
+    {
+      "id": "s4",
+      "type": "guided_practice",
+      "exercises": [
+        {
+          "id": "wc-g1",
+          "type": "mcq",
+          "prompt": "What is the change from liquid water to water vapor called?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Condensation"
+            },
+            {
+              "id": "b",
+              "text": "Evaporation"
+            },
+            {
+              "id": "c",
+              "text": "Precipitation"
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Evaporation is liquid turning to gas."
+        },
+        {
+          "id": "wc-g2",
+          "type": "true_false",
+          "prompt": "True or false?",
+          "statement": "Condensation is when water vapor turns back into liquid.",
+          "correctAnswer": true,
+          "explanation": "Cooling vapor forms droplets, which is condensation."
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "type": "test",
+      "exercises": [
+        {
+          "id": "wc-t1",
+          "type": "mcq",
+          "prompt": "What does the sun mainly do to start the water cycle?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Freezes lakes"
+            },
+            {
+              "id": "b",
+              "text": "Warms water so it evaporates"
+            },
+            {
+              "id": "c",
+              "text": "Creates rain directly"
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Solar heat drives evaporation."
+        },
+        {
+          "id": "wc-t2",
+          "type": "matching",
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            {
+              "id": "p1",
+              "left": "Evaporation",
+              "right": "Liquid becomes vapor"
+            },
+            {
+              "id": "p2",
+              "left": "Condensation",
+              "right": "Vapor becomes liquid droplets"
+            },
+            {
+              "id": "p3",
+              "left": "Transpiration",
+              "right": "Plants release water vapor from leaves"
+            }
+          ]
+        },
+        {
+          "id": "wc-t3",
+          "type": "short_answer",
+          "prompt": "What do we call the invisible gas form of water in the air?",
+          "acceptedAnswers": [
+            "water vapor",
+            "vapor",
+            "water vapour"
+          ],
+          "caseSensitive": false,
+          "explanation": "Water vapor."
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "type": "feedback",
+      "content": "The sun drives evaporation. Vapor cools and condenses into clouds, which is the first half of the water cycle."
+    },
+    {
+      "id": "s7",
+      "type": "application",
+      "content": "Put a little water in a dish on a sunny windowsill and check it tomorrow. Explain what happened using the words evaporation and condensation."
+    }
+  ]
+}
