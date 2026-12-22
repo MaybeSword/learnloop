@@ -1,0 +1,27 @@
+{
+  "id": "course-fractions-basics",
+  "title": "Fractions Basics",
+  "description": "An introduction to fractions: what they are and how to read them.",
+  "source": "seeded",
+  "units": [
+    {
+      "id": "unit-fractions-intro",
+      "title": "Introduction to Fractions",
+      "description": "Numerators, denominators, and what a fraction means.",
+      "concepts": [
+        {
+          "id": "concept-numerator-denominator",
+          "title": "Numerator and denominator",
+          "summary": "The two parts of a fraction and what each one means."
+        }
+      ],
+      "lessons": [
+        {
+          "id": "lesson-what-is-a-fraction",
+          "title": "What is a fraction?",
+          "conceptIds": ["concept-numerator-denominator"]
+        }
+      ]
+    }
+  ]
+}
