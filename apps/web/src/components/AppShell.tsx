@@ -9,6 +9,7 @@ import { applyThemePreference, loadSettings } from "@/lib/settings";
 const NAV_ITEMS = [
   { href: "/library/", matchPrefix: "/library", label: "Library" },
   { href: "/lessons/", matchPrefix: "/lessons", label: "Lessons" },
+  { href: "/my-courses/", matchPrefix: "/my-courses", label: "My courses" },
   { href: "/settings/", matchPrefix: "/settings", label: "Settings" },
 ] as const;
 

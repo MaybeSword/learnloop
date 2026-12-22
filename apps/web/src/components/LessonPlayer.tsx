@@ -21,6 +21,10 @@ interface LessonPlayerProps {
   conceptSummary?: string;
   prevLessonId?: string;
   nextLessonId?: string;
+  /** Overrides the link back to the course (used by imported courses). */
+  courseHref?: string;
+  /** Builds the link to a lesson by id (used by imported courses). */
+  lessonHref?: (lessonId: string) => string;
 }
 
 export function LessonPlayer({
@@ -34,6 +38,8 @@ export function LessonPlayer({
   conceptSummary,
   prevLessonId,
   nextLessonId,
+  courseHref,
+  lessonHref,
 }: LessonPlayerProps) {
   const [sectionIndex, setSectionIndex] = useState(0);
   const [maxUnlockedIndex, setMaxUnlockedIndex] = useState(0);
@@ -148,14 +154,14 @@ export function LessonPlayer({
         <div className="flex flex-wrap gap-3">
           {nextLessonId && (
             <Link
-              href={`/lessons/${nextLessonId}/`}
+              href={lessonHref ? lessonHref(nextLessonId) : `/lessons/${nextLessonId}/`}
               className="rounded-lg bg-accent px-4 py-2.5 text-sm font-medium text-accent-ink hover:opacity-90"
             >
               Next lesson
             </Link>
           )}
           <Link
-            href={`/library/${courseSlug}/`}
+            href={courseHref ?? `/library/${courseSlug}/`}
             className="rounded-lg border border-line bg-surface-muted px-4 py-2.5 text-sm font-medium text-ink hover:border-ink/30"
           >
             Back to {courseTitle}
@@ -184,7 +190,7 @@ export function LessonPlayer({
       {/* Breadcrumb & metadata */}
       <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-ink-muted">
         <div className="flex flex-wrap items-center gap-2">
-          <Link href={`/library/${courseSlug}/`} className="hover:text-ink hover:underline">
+          <Link href={courseHref ?? `/library/${courseSlug}/`} className="hover:text-ink hover:underline">
             {courseTitle}
           </Link>
           <span aria-hidden="true">/</span>
@@ -294,14 +300,14 @@ export function LessonPlayer({
             </button>
           ) : prevLessonId ? (
             <Link
-              href={`/lessons/${prevLessonId}/`}
+              href={lessonHref ? lessonHref(prevLessonId) : `/lessons/${prevLessonId}/`}
               className="rounded-lg border border-line bg-surface px-4 py-2 text-sm font-medium text-ink-muted hover:text-ink"
             >
               Previous lesson
             </Link>
           ) : (
             <Link
-              href={`/library/${courseSlug}/`}
+              href={courseHref ?? `/library/${courseSlug}/`}
               className="rounded-lg border border-line bg-surface px-4 py-2 text-sm font-medium text-ink-muted hover:text-ink"
             >
               Course map
