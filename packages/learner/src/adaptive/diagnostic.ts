@@ -1,4 +1,5 @@
 import type { LessonRef } from "@learnloop/schema";
+import { canTestOut, reviewConcept, type Progress, type Review } from "../index.js";
 
 /** One answer from a short diagnostic quiz, taken before a unit starts. */
 export interface DiagnosticAnswer {
@@ -11,24 +12,39 @@ export interface PlacementResult {
   startLessonId: string | null;
   /** Concepts the diagnostic showed the learner already knows. */
   masteredConceptIds: string[];
-  /** Lessons skipped because every concept they cover was answered correctly. */
+  /** Lessons skipped because the PRD test-out check passed for every concept they cover. */
   skippedLessonIds: string[];
 }
 
+const DIAGNOSTIC_LEARNER_ID = "diagnostic";
+
 /**
- * Place a learner within a unit's lessons from diagnostic answers, in lesson order.
- * A concept counts as known only if every diagnostic answer for it was correct; a
- * lesson is skipped only if every concept it covers is known. The first lesson with
- * any unknown concept becomes the start point, and lessons are never reordered.
+ * Place a learner within a unit's lessons from a diagnostic quiz, in lesson
+ * order. Each answer is folded one at a time through the same FSRS path a
+ * real review takes (`reviewConcept`), building ordinary `Progress`. A lesson
+ * is skipped only when `canTestOut` — the PRD's own test-out rule, requiring
+ * mastery >= 0.8 and a still-current card — passes for every concept it
+ * covers, so a single correct answer can never skip a lesson on its own; it
+ * takes the same repeated, strong evidence a real test-out would.
  */
 export function placeDiagnostic(
   lessons: readonly LessonRef[],
   answers: readonly DiagnosticAnswer[],
+  now: Date,
 ): PlacementResult {
-  const knownByConcept = new Map<string, boolean>();
+  const history = new Map<string, Progress>();
+  let sequence = 0;
   for (const answer of answers) {
-    const prior = knownByConcept.get(answer.conceptId) ?? true;
-    knownByConcept.set(answer.conceptId, prior && answer.correct);
+    const grade: Review["grade"] = answer.correct ? 3 : 0;
+    const event: Review = {
+      type: "concept_reviewed",
+      id: `diagnostic-${answer.conceptId}-${sequence++}`,
+      learnerId: DIAGNOSTIC_LEARNER_ID,
+      occurredAt: now.toISOString(),
+      conceptId: answer.conceptId,
+      grade,
+    };
+    history.set(answer.conceptId, reviewConcept(event, history.get(answer.conceptId)));
   }
 
   const masteredConceptIds: string[] = [];
@@ -36,8 +52,7 @@ export function placeDiagnostic(
   let startLessonId: string | null = null;
 
   for (const lesson of lessons) {
-    const allKnown = lesson.conceptIds.every((id) => knownByConcept.get(id) === true);
-    if (allKnown) {
+    if (canTestOut(lesson, history, now)) {
       skippedLessonIds.push(lesson.id);
       for (const id of lesson.conceptIds) {
         if (!masteredConceptIds.includes(id)) masteredConceptIds.push(id);
