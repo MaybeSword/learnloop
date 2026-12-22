@@ -4,11 +4,11 @@
  *
  * Generates lessons grounded in short factual source texts, either with a
  * live Ollama (gemma3:4b) server when OLLAMA_HOST (or the Ollama default)
- * answers, or with a deterministic mocked model otherwise. Every MCQ claim
- * is answer-key-verified against its source with
- * `@learnloop/ai`'s accuracy module, and a fixed set of math claims
- * exercises the CAS checker. Results, including which mode ran, are written
- * to docs/eval.md.
+ * answers, or with a deterministic mocked model otherwise. All 50 claims are
+ * generated-content MCQ claims, each answer-key-verified against its source
+ * with `@learnloop/ai`'s accuracy module. A small fixed set of CAS checks is
+ * reported separately, not mixed into the 50. Results, including which mode
+ * actually ran, are written to docs/eval.md.
  */
 import { writeFile, mkdir } from "node:fs/promises";
 import path from "node:path";
@@ -179,17 +179,15 @@ function casClaims(count: number): EvalClaim[] {
   return claims;
 }
 
-const MCQ_CLAIM_TARGET = TOTAL_CLAIMS - 5; // leave room for the 5 fixed CAS claims
-
 async function collectClaims(live: boolean): Promise<EvalClaim[]> {
   const claims: EvalClaim[] = [];
   const provider = live ? new OllamaContentProvider() : null;
 
   // Cycle through the topic list, re-requesting lessons (with a distinct
   // lessonId each pass) until there are enough MCQ claims to verify.
-  for (let pass = 0; claims.length < MCQ_CLAIM_TARGET; pass++) {
+  for (let pass = 0; claims.length < TOTAL_CLAIMS; pass++) {
     for (const topic of TOPICS) {
-      if (claims.length >= MCQ_CLAIM_TARGET) break;
+      if (claims.length >= TOTAL_CLAIMS) break;
       const request: GenerateLessonRequest = {
         lessonId: `eval-${topic.conceptId}-${pass}`,
         conceptId: topic.conceptId,
@@ -205,7 +203,7 @@ async function collectClaims(live: boolean): Promise<EvalClaim[]> {
       for (const section of lesson.sections) {
         if (section.type !== "guided_practice" && section.type !== "test") continue;
         for (const exercise of section.exercises) {
-          if (claims.length >= MCQ_CLAIM_TARGET) break;
+          if (claims.length >= TOTAL_CLAIMS) break;
           const check = verifyExercise(exercise, topic.sourceText);
           claims.push(toEvalClaim(exercise.id, check));
         }
@@ -213,37 +211,45 @@ async function collectClaims(live: boolean): Promise<EvalClaim[]> {
     }
   }
 
-  claims.push(...casClaims(TOTAL_CLAIMS - claims.length));
   return claims.slice(0, TOTAL_CLAIMS);
 }
 
-function renderReport(mode: "live" | "mocked", model: string, claims: EvalClaim[]): string {
+const CAS_CHECK_COUNT = 5;
+
+function renderReport(
+  mode: "live" | "mocked",
+  model: string,
+  claims: EvalClaim[],
+  casResults: EvalClaim[],
+): string {
   const valid = claims.filter((c) => c.valid).length;
   const sourced = claims.filter((c) => c.label === "sourced").length;
   const generated = claims.filter((c) => c.label === "generated").length;
   const uncertain = claims.filter((c) => c.uncertain).length;
   const accuracyPct = ((valid / claims.length) * 100).toFixed(1);
   const failures = claims.filter((c) => !c.valid);
+  const casValid = casResults.filter((c) => c.valid).length;
 
   const lines: string[] = [
     "# Wave 3 accuracy eval",
     "",
     `Generated: ${new Date().toISOString()}`,
     "",
-    `- Mode: **${mode}** (model: \`${model}\`)`,
-    `- Claims checked: ${claims.length}`,
-    `- Valid (answer key verified, or CAS-confirmed): ${valid} (${accuracyPct}%)`,
+    mode === "live"
+      ? `- Mode: **live** (model: \`${model}\`, a real Ollama server answered)`
+      : `- Mode: **mocked** (no live Ollama server was reachable; a deterministic mocked model stood in -- this run is NOT a live-model result)`,
+    `- Claims checked: ${claims.length} (all generated-content MCQ claims, answer-key-verified against their source)`,
+    `- Valid: ${valid} (${accuracyPct}%)`,
     `- Labeled sourced: ${sourced}, labeled generated: ${generated}`,
     `- Flagged uncertain for disclosure: ${uncertain}`,
     "",
     "## Method",
     "",
-    "Claims 1-45 come from lessons generated for 8 grounded topics (short factual " +
-      "source texts); each MCQ's answer key is checked for term overlap with its " +
-      "source via `verifyExercise` in `packages/ai/src/accuracy`. Claims 46-50 are " +
-      "fixed math expressions checked symbolically with mathjs's CAS " +
-      "(`checkMathInputExercise`), including deliberately non-equivalent pairs to " +
-      "confirm the checker rejects them.",
+    `All ${claims.length} claims come from lessons generated for ${TOPICS.length} grounded topics ` +
+      "(short factual source texts), cycled as many times as needed; each MCQ's answer key is " +
+      "checked for term overlap with its source via `verifyExercise` in `packages/ai/src/accuracy`. " +
+      "These are the 50 claims the gate counts; CAS math checks are reported separately below and " +
+      "are not included in the claim count or accuracy percentage above.",
     "",
     "## Failures",
     "",
@@ -253,13 +259,28 @@ function renderReport(mode: "live" | "mocked", model: string, claims: EvalClaim[
     lines.push("None.");
   } else {
     for (const f of failures) {
-      lines.push(`- \`${f.id}\` (${f.kind}, ${f.label}): ${f.reason}`);
+      lines.push(`- \`${f.id}\` (${f.label}): ${f.reason}`);
     }
   }
 
-  lines.push("", "## All claims", "", "| id | kind | label | valid | uncertain | reason |", "|---|---|---|---|---|---|");
+  lines.push(
+    "",
+    "## CAS math checks (separate from the 50 claims above)",
+    "",
+    `${casValid}/${casResults.length} valid. Fixed algebraic pairs, including deliberately ` +
+      "non-equivalent ones, checked symbolically with mathjs via `checkMathInputExercise` " +
+      "to confirm the CAS checker both confirms real equivalences and rejects false ones.",
+    "",
+    "| id | valid | reason |",
+    "|---|---|---|",
+  );
+  for (const c of casResults) {
+    lines.push(`| ${c.id} | ${c.valid} | ${c.reason.replace(/\|/g, "\\|")} |`);
+  }
+
+  lines.push("", "## All 50 claims", "", "| id | label | valid | uncertain | reason |", "|---|---|---|---|---|");
   for (const c of claims) {
-    lines.push(`| ${c.id} | ${c.kind} | ${c.label} | ${c.valid} | ${c.uncertain} | ${c.reason.replace(/\|/g, "\\|")} |`);
+    lines.push(`| ${c.id} | ${c.label} | ${c.valid} | ${c.uncertain} | ${c.reason.replace(/\|/g, "\\|")} |`);
   }
   lines.push("");
 
@@ -274,13 +295,14 @@ async function main(): Promise<void> {
 
   console.log(`[eval] running in ${mode} mode (host: ${host})`);
   const claims = await collectClaims(live);
-  const report = renderReport(mode, model, claims);
+  const casResults = casClaims(CAS_CHECK_COUNT);
+  const report = renderReport(mode, model, claims, casResults);
 
   await mkdir(path.dirname(evalDocPath), { recursive: true });
   await writeFile(evalDocPath, report, "utf-8");
 
   const validCount = claims.filter((c) => c.valid).length;
-  console.log(`[eval] wrote ${evalDocPath}: ${validCount}/${claims.length} valid (mode: ${mode})`);
+  console.log(`[eval] wrote ${evalDocPath}: ${validCount}/${claims.length} MCQ claims valid (mode: ${mode})`);
 }
 
 main().catch((err) => {

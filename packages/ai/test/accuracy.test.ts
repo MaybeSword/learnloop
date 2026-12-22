@@ -95,6 +95,20 @@ describe("verifyExercise: CAS math checking", () => {
     expect(checkMathInputExercise(exercise, "2x + 3").valid).toBe(false);
   });
 
+  it("rejects expressions that only coincide when every variable happens to be equal", () => {
+    // x - y evaluates to 0 whenever x = y, but it is not the constant 0: a
+    // checker that gives every variable the same sample value would wrongly
+    // call these equivalent.
+    const exercise: Exercise = {
+      id: "ex-math-independent-vars",
+      type: "math_input",
+      prompt: "x - y",
+      expectedExpression: "x - y",
+      tolerance: 0,
+    };
+    expect(checkMathInputExercise(exercise, "0").valid).toBe(false);
+  });
+
   it("checks a numeric exercise within tolerance", () => {
     const exercise: Exercise = {
       id: "ex-num",

@@ -37,14 +37,17 @@ export function checkMathInputExercise(
   }
 }
 
-/** Sample scope values tried for each free variable, covering zero, positive, negative and fractional cases. */
-const SAMPLE_VALUES = [0, 1, 2, -1, 0.5, 3.25];
+const EQUIVALENCE_TRIALS = 8;
 
 /**
  * Checks symbolic equivalence of two expressions by evaluating both across
- * several sample values for every free variable they share and comparing
- * results numerically, which is robust to algebraic forms a plain
- * `simplify` diff won't expand (e.g. `(x-1)*(x+1)` vs `x^2 - 1`).
+ * several trials, each giving every free variable its own independent
+ * sample value, and comparing results numerically. This is robust both to
+ * algebraic forms a plain `simplify` diff won't expand (e.g. `(x-1)*(x+1)`
+ * vs `x^2 - 1`) and, because each variable gets a distinct value per trial
+ * rather than one shared scalar, catches expressions that only coincide
+ * when every variable happens to be equal (e.g. `x - y` is NOT equivalent
+ * to `0`, even though both evaluate to 0 when x = y).
  */
 function expressionsAreEquivalent(expected: string, candidate: string): boolean {
   const variables = Array.from(
@@ -57,15 +60,28 @@ function expressionsAreEquivalent(expected: string, candidate: string): boolean 
     return Math.abs(Number(a) - Number(b)) < 1e-9;
   }
 
-  for (const sample of SAMPLE_VALUES) {
-    const scope = Object.fromEntries(variables.map((v) => [v, sample]));
+  const random = mulberry32(0xc0ffee);
+  for (let trial = 0; trial < EQUIVALENCE_TRIALS; trial++) {
+    const scope = Object.fromEntries(variables.map((v) => [v, (random() - 0.5) * 20]));
     const a = Number(evaluate(expected, scope));
     const b = Number(evaluate(candidate, scope));
-    if (!Number.isFinite(a) || !Number.isFinite(b) || Math.abs(a - b) > 1e-9) {
+    if (!Number.isFinite(a) || !Number.isFinite(b) || Math.abs(a - b) > 1e-6) {
       return false;
     }
   }
   return true;
+}
+
+/** Deterministic PRNG (mulberry32) so equivalence checks are reproducible across runs. */
+function mulberry32(seed: number): () => number {
+  let state = seed;
+  return () => {
+    state |= 0;
+    state = (state + 0x6d2b79f5) | 0;
+    let t = Math.imul(state ^ (state >>> 15), 1 | state);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
 }
 
 const KNOWN_CONSTANTS = new Set(["e", "pi", "i", "Infinity", "NaN"]);
