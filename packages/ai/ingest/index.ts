@@ -66,8 +66,8 @@ export class MemoryStore implements VectorStore {
   async get(learnerId: string, id: string) {
     const row = this.rows.get(id);
     if (!row || row.learnerId !== learnerId) return undefined;
-    const { embedding: _embedding, ...chunk } = row;
-    return chunk;
+    const { source, ordinal, text } = row;
+    return { learnerId, id, source, ordinal, text };
   }
   async search(learnerId: string, query: number[], limit: number) {
     const q = unit(query, this.dimension);
