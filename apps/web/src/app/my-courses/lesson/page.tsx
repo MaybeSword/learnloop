@@ -67,6 +67,7 @@ export default function ImportedLessonPage() {
       {...(conceptSummary !== undefined ? { conceptSummary } : {})}
       {...(prev ? { prevLessonId: prev.id } : {})}
       {...(next ? { nextLessonId: next.id } : {})}
+      sourceLabel="Your course · saved in this browser"
       courseHref={`/my-courses/view/?id=${encodeURIComponent(item.course.id)}`}
       lessonHref={(id) => `/my-courses/lesson/?course=${encodeURIComponent(item.course.id)}&lesson=${encodeURIComponent(id)}`}
     />

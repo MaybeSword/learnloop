@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="en"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="/_next/static/css/2ececd470f801670.css" data-precedence="next"/><link rel="preload" as="script" fetchPriority="low" href="/_next/static/chunks/webpack-a87dd39c867f13b3.js"/><script src="/_next/static/chunks/f7e3b9dd-d794dca339f8a8a3.js" async=""></script><script src="/_next/static/chunks/833-ebb5701501042749.js" async=""></script><script src="/_next/static/chunks/main-app-f3f38d5489b90bd3.js" async=""></script><script src="/_next/static/chunks/967-77a3d219971c34b8.js" async=""></script><script src="/_next/static/chunks/app/prompt/page-300f58dd20acbce4.js" async=""></script><script src="/_next/static/chunks/app/layout-e5295902e63202b7.js" async=""></script><title>Plinth — Web Companion</title><meta name="description" content="Static, offline-first web companion for Plinth: open-licensed seeded courses that teach before testing."/><link rel="icon" href="/icon.svg?f27f036fc26efa80" type="image/svg+xml" sizes="any"/><script>(function () {
+  try {
+    var raw = window.localStorage.getItem("plinth.web.settings.v1");
+    var parsed = raw ? JSON.parse(raw) : null;
+    var theme = parsed && typeof parsed.theme === "string" ? parsed.theme : "system";
+    var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var useDark = theme === "dark" || (theme === "system" && prefersDark);
+    document.documentElement.classList.toggle("dark", useDark);
+    if (parsed && parsed.reducedMotion === true) {
+      document.documentElement.classList.add("reduced-motion");
+    }
+  } catch (e) {}
+})();</script><script src="/_next/static/chunks/polyfills-42372ed130431b0a.js" noModule=""></script></head><body class="font-sans text-ink antialiased"><div class="flex min-h-screen flex-col"><header class="sticky top-0 z-30 border-b border-line bg-canvas/90 backdrop-blur"><div class="mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-4 py-3 sm:px-6"><a class="flex items-center gap-2.5 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-accent" href="/"><svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 shrink-0" aria-hidden="true"><circle cx="31.5" cy="24.5" r="3.5" class="fill-mineral"></circle><circle cx="32.6" cy="23.8" r="0.7" class="fill-surface"></circle><path d="M5.5 26.5L9 24.5V27.5L5.5 26.5Z" class="fill-ink-muted"></path><rect x="11" y="28.5" width="5" height="3.5" rx="1.5" class="fill-ink-muted"></rect><rect x="22" y="28.5" width="5" height="3.5" rx="1.5" class="fill-ink-muted"></rect><rect x="8.5" y="22.5" width="20.5" height="6" rx="2" class="fill-ink"></rect><rect x="10.5" y="16" width="16.5" height="5.5" rx="1.8" class="fill-mineral"></rect><rect x="13" y="10" width="11.5" height="5" rx="1.6" class="fill-accent"></rect></svg><div class="flex flex-col leading-none"><span class="font-serif text-lg font-semibold tracking-tight text-ink">Plinth</span><span class="font-mono text-[10px] uppercase tracking-wider text-ink-muted">Web companion</span></div></a><nav aria-label="Primary" class="flex items-center gap-1 sm:gap-2"><a class="rounded-lg px-3 py-1.5 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent text-ink-muted hover:bg-surface-muted hover:text-ink" href="/library/">Library</a><a class="rounded-lg px-3 py-1.5 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent text-ink-muted hover:bg-surface-muted hover:text-ink" href="/lessons/">Lessons</a><a class="rounded-lg px-3 py-1.5 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent text-ink-muted hover:bg-surface-muted hover:text-ink" href="/my-courses/">My courses</a><a class="rounded-lg px-3 py-1.5 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent text-ink-muted hover:bg-surface-muted hover:text-ink" href="/settings/">Settings</a></nav><span class="hidden items-center gap-1.5 rounded-full border border-mineral/30 bg-mineral-soft px-2.5 py-1 font-mono text-[11px] font-medium text-mineral md:inline-flex" title="Static build backed by seeded JSON. No model calls or network requests."><span class="h-1.5 w-1.5 rounded-full bg-mineral" aria-hidden="true"></span>Seeded · Offline</span></div></header><main class="mx-auto w-full max-w-5xl flex-1 px-4 py-8 sm:px-6 sm:py-10"><div class="space-y-6"><header class="space-y-2"><h1 class="font-serif text-3xl font-semibold tracking-tight text-ink">Make a course with your chatbot</h1><ol class="list-decimal space-y-1 pl-5 text-sm text-ink-muted sm:text-base"><li>Click &quot;Copy prompt&quot; below.</li><li>Open any AI chatbot and paste it in. Replace the topic line with what you want to learn.</li><li>Copy the whole answer, then go to <a class="text-mineral underline" href="/add-course/">Add a course</a> and paste it there.</li></ol></header><button type="button" class="rounded-md bg-mineral px-4 py-2 text-sm font-medium text-white hover:opacity-90">Copy prompt</button><pre class="max-h-[60vh] overflow-auto whitespace-pre-wrap rounded-card border border-line bg-surface-muted p-4 font-mono text-xs text-ink">I want you to make a course for a free learning app. Output ONLY one JSON object in a code block, with no other text before or after it.
+
+Topic: [WRITE YOUR TOPIC HERE, e.g. &quot;Basic photosynthesis for high school&quot;]
+Level: [beginner / intermediate / advanced]
+
+Use exactly this shape:
+
+{
+  &quot;course&quot;: {
+    &quot;id&quot;: &quot;course-short-kebab-name&quot;,
+    &quot;title&quot;: &quot;Course title&quot;,
+    &quot;description&quot;: &quot;One or two sentences about what the learner will be able to do.&quot;,
+    &quot;source&quot;: &quot;seeded&quot;,
+    &quot;units&quot;: [
+      {
+        &quot;id&quot;: &quot;unit-kebab-name&quot;,
+        &quot;title&quot;: &quot;Unit title&quot;,
+        &quot;concepts&quot;: [
+          { &quot;id&quot;: &quot;concept-kebab-name&quot;, &quot;title&quot;: &quot;Concept title&quot;, &quot;summary&quot;: &quot;One sentence.&quot; }
+        ],
+        &quot;lessons&quot;: [
+          { &quot;id&quot;: &quot;lesson-kebab-name&quot;, &quot;title&quot;: &quot;Lesson title&quot;, &quot;conceptIds&quot;: [&quot;concept-kebab-name&quot;] }
+        ]
+      }
+    ]
+  },
+  &quot;lessons&quot;: [
+    {
+      &quot;id&quot;: &quot;lesson-kebab-name&quot;,
+      &quot;conceptId&quot;: &quot;concept-kebab-name&quot;,
+      &quot;title&quot;: &quot;Lesson title&quot;,
+      &quot;sections&quot;: [
+        { &quot;id&quot;: &quot;s1&quot;, &quot;type&quot;: &quot;intro&quot;, &quot;content&quot;: &quot;2 to 4 sentences introducing the idea.&quot; },
+        { &quot;id&quot;: &quot;s2&quot;, &quot;type&quot;: &quot;why_it_matters&quot;, &quot;content&quot;: &quot;Why a learner should care.&quot; },
+        { &quot;id&quot;: &quot;s3&quot;, &quot;type&quot;: &quot;example&quot;, &quot;content&quot;: &quot;One worked example, step by step.&quot; },
+        { &quot;id&quot;: &quot;s4&quot;, &quot;type&quot;: &quot;guided_practice&quot;, &quot;exercises&quot;: [ EXERCISE, EXERCISE ] },
+        { &quot;id&quot;: &quot;s5&quot;, &quot;type&quot;: &quot;test&quot;, &quot;exercises&quot;: [ EXERCISE, EXERCISE, EXERCISE ] },
+        { &quot;id&quot;: &quot;s6&quot;, &quot;type&quot;: &quot;feedback&quot;, &quot;content&quot;: &quot;A short closing note on what to remember.&quot; },
+        { &quot;id&quot;: &quot;s7&quot;, &quot;type&quot;: &quot;application&quot;, &quot;content&quot;: &quot;A real-life task to try, with no answer given.&quot; }
+      ]
+    }
+  ]
+}
+
+RULES
+1. Make 3 units with 2 lessons each, so 6 lessons in total. Every lesson in &quot;course&quot; must have a matching object in &quot;lessons&quot; with the same id.
+2. Every lesson must have these sections in this exact order: intro, why_it_matters, example, guided_practice, test, feedback, application. Never put &quot;test&quot; before the teaching sections.
+3. Every id must be unique. Use lowercase letters, numbers and hyphens only. Section ids can be s1 to s7 in each lesson.
+4. Use only these exercise types, written exactly like this:
+
+   Multiple choice:
+   { &quot;id&quot;: &quot;e1&quot;, &quot;type&quot;: &quot;mcq&quot;, &quot;prompt&quot;: &quot;Question?&quot;, &quot;options&quot;: [ {&quot;id&quot;:&quot;a&quot;,&quot;text&quot;:&quot;...&quot;}, {&quot;id&quot;:&quot;b&quot;,&quot;text&quot;:&quot;...&quot;}, {&quot;id&quot;:&quot;c&quot;,&quot;text&quot;:&quot;...&quot;} ], &quot;correctOptionId&quot;: &quot;b&quot;, &quot;explanation&quot;: &quot;Why b is right.&quot; }
+
+   True or false:
+   { &quot;id&quot;: &quot;e2&quot;, &quot;type&quot;: &quot;true_false&quot;, &quot;prompt&quot;: &quot;Check this statement.&quot;, &quot;statement&quot;: &quot;A statement that is true or false.&quot;, &quot;correctAnswer&quot;: true, &quot;explanation&quot;: &quot;Why.&quot; }
+
+   Fill in the blank (each blank lists accepted answers):
+   { &quot;id&quot;: &quot;e3&quot;, &quot;type&quot;: &quot;cloze&quot;, &quot;prompt&quot;: &quot;Fill in the blanks.&quot;, &quot;text&quot;: &quot;The sun is a ___.&quot;, &quot;blanks&quot;: [ {&quot;id&quot;:&quot;b1&quot;,&quot;answers&quot;:[&quot;star&quot;]} ], &quot;explanation&quot;: &quot;Why.&quot; }
+
+   Matching:
+   { &quot;id&quot;: &quot;e4&quot;, &quot;type&quot;: &quot;matching&quot;, &quot;prompt&quot;: &quot;Match each term to its meaning.&quot;, &quot;pairs&quot;: [ {&quot;id&quot;:&quot;p1&quot;,&quot;left&quot;:&quot;Term&quot;,&quot;right&quot;:&quot;Meaning&quot;}, {&quot;id&quot;:&quot;p2&quot;,&quot;left&quot;:&quot;Term 2&quot;,&quot;right&quot;:&quot;Meaning 2&quot;} ] }
+
+   Ordering:
+   { &quot;id&quot;: &quot;e5&quot;, &quot;type&quot;: &quot;ordering&quot;, &quot;prompt&quot;: &quot;Put these in order.&quot;, &quot;items&quot;: [ {&quot;id&quot;:&quot;i1&quot;,&quot;text&quot;:&quot;First&quot;}, {&quot;id&quot;:&quot;i2&quot;,&quot;text&quot;:&quot;Second&quot;} ], &quot;correctOrder&quot;: [&quot;i1&quot;,&quot;i2&quot;] }
+
+   Short answer:
+   { &quot;id&quot;: &quot;e6&quot;, &quot;type&quot;: &quot;short_answer&quot;, &quot;prompt&quot;: &quot;What is ...?&quot;, &quot;acceptedAnswers&quot;: [&quot;answer&quot;, &quot;another accepted wording&quot;], &quot;caseSensitive&quot;: false }
+
+   Flashcard:
+   { &quot;id&quot;: &quot;e7&quot;, &quot;type&quot;: &quot;flashcard&quot;, &quot;prompt&quot;: &quot;Recall this.&quot;, &quot;front&quot;: &quot;Term&quot;, &quot;back&quot;: &quot;Definition&quot; }
+
+5. Use a mix of exercise types across the test sections. Do not use types not listed above.
+6. Facts must be accurate and standard. Do not invent statistics, quotes or sources.
+7. Keep language simple and friendly. No marketing words.
+8. The JSON must be valid: double quotes, no comments, no trailing commas.</pre></div></main><footer class="border-t border-line bg-surface/60"><div class="mx-auto flex w-full max-w-5xl flex-col gap-2 px-4 py-5 text-xs text-ink-muted sm:flex-row sm:items-center sm:justify-between sm:px-6"><p><span class="font-semibold text-ink">Plinth</span> · Free and open source (MIT). No accounts or ads.</p><p class="font-mono text-[11px]">Static demo data · Progress saved in this browser only</p></div></footer></div><script src="/_next/static/chunks/webpack-a87dd39c867f13b3.js" async=""></script><script>(self.__next_f=self.__next_f||[]).push([0]);self.__next_f.push([2,null])</script><script>self.__next_f.push([1,"1:HL[\"/_next/static/css/2ececd470f801670.css\",\"style\"]\n"])</script><script>self.__next_f.push([1,"2:I[959,[],\"\"]\n4:I[7173,[],\"ClientPageRoot\"]\n5:I[479,[\"967\",\"static/chunks/967-77a3d219971c34b8.js\",\"681\",\"static/chunks/app/prompt/page-300f58dd20acbce4.js\"],\"default\",1]\n6:I[9855,[],\"\"]\n7:I[2586,[],\"\"]\n8:I[1139,[\"967\",\"static/chunks/967-77a3d219971c34b8.js\",\"185\",\"static/chunks/app/layout-e5295902e63202b7.js\"],\"AppShell\"]\na:I[8805,[],\"\"]\nb:[]\n"])</script><script>self.__next_f.push([1,"0:[\"$\",\"$L2\",null,{\"buildId\":\"AeCvAGEUsAohLkQLrmrue\",\"assetPrefix\":\"\",\"urlParts\":[\"\",\"prompt\",\"\"],\"initialTree\":[\"\",{\"children\":[\"prompt\",{\"children\":[\"__PAGE__\",{}]}]},\"$undefined\",\"$undefined\",true],\"initialSeedData\":[\"\",{\"children\":[\"prompt\",{\"children\":[\"__PAGE__\",{},[[\"$L3\",[\"$\",\"$L4\",null,{\"props\":{\"params\":{},\"searchParams\":{}},\"Component\":\"$5\"}],null],null],null]},[null,[\"$\",\"$L6\",null,{\"parallelRouterKey\":\"children\",\"segmentPath\":[\"children\",\"prompt\",\"children\"],\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$L7\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":\"$undefined\",\"notFoundStyles\":\"$undefined\"}]],null]},[[[[\"$\",\"link\",\"0\",{\"rel\":\"stylesheet\",\"href\":\"/_next/static/css/2ececd470f801670.css\",\"precedence\":\"next\",\"crossOrigin\":\"$undefined\"}]],[\"$\",\"html\",null,{\"lang\":\"en\",\"suppressHydrationWarning\":true,\"children\":[[\"$\",\"head\",null,{\"children\":[\"$\",\"script\",null,{\"dangerouslySetInnerHTML\":{\"__html\":\"(function () {\\n  try {\\n    var raw = window.localStorage.getItem(\\\"plinth.web.settings.v1\\\");\\n    var parsed = raw ? JSON.parse(raw) : null;\\n    var theme = parsed \u0026\u0026 typeof parsed.theme === \\\"string\\\" ? parsed.theme : \\\"system\\\";\\n    var prefersDark = window.matchMedia \u0026\u0026 window.matchMedia(\\\"(prefers-color-scheme: dark)\\\").matches;\\n    var useDark = theme === \\\"dark\\\" || (theme === \\\"system\\\" \u0026\u0026 prefersDark);\\n    document.documentElement.classList.toggle(\\\"dark\\\", useDark);\\n    if (parsed \u0026\u0026 parsed.reducedMotion === true) {\\n      document.documentElement.classList.add(\\\"reduced-motion\\\");\\n    }\\n  } catch (e) {}\\n})();\"}}]}],[\"$\",\"body\",null,{\"className\":\"font-sans text-ink antialiased\",\"children\":[\"$\",\"$L8\",null,{\"children\":[\"$\",\"$L6\",null,{\"parallelRouterKey\":\"children\",\"segmentPath\":[\"children\"],\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$L7\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":[[\"$\",\"title\",null,{\"children\":\"404: This page could not be found.\"}],[\"$\",\"div\",null,{\"style\":{\"fontFamily\":\"system-ui,\\\"Segoe UI\\\",Roboto,Helvetica,Arial,sans-serif,\\\"Apple Color Emoji\\\",\\\"Segoe UI Emoji\\\"\",\"height\":\"100vh\",\"textAlign\":\"center\",\"display\":\"flex\",\"flexDirection\":\"column\",\"alignItems\":\"center\",\"justifyContent\":\"center\"},\"children\":[\"$\",\"div\",null,{\"children\":[[\"$\",\"style\",null,{\"dangerouslySetInnerHTML\":{\"__html\":\"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}\"}}],[\"$\",\"h1\",null,{\"className\":\"next-error-h1\",\"style\":{\"display\":\"inline-block\",\"margin\":\"0 20px 0 0\",\"padding\":\"0 23px 0 0\",\"fontSize\":24,\"fontWeight\":500,\"verticalAlign\":\"top\",\"lineHeight\":\"49px\"},\"children\":\"404\"}],[\"$\",\"div\",null,{\"style\":{\"display\":\"inline-block\"},\"children\":[\"$\",\"h2\",null,{\"style\":{\"fontSize\":14,\"fontWeight\":400,\"lineHeight\":\"49px\",\"margin\":0},\"children\":\"This page could not be found.\"}]}]]}]}]],\"notFoundStyles\":[]}]}]}]]}]],null],null],\"couldBeIntercepted\":false,\"initialHead\":[null,\"$L9\"],\"globalErrorComponent\":\"$a\",\"missingSlots\":\"$Wb\"}]\n"])</script><script>self.__next_f.push([1,"9:[[\"$\",\"meta\",\"0\",{\"name\":\"viewport\",\"content\":\"width=device-width, initial-scale=1\"}],[\"$\",\"meta\",\"1\",{\"charSet\":\"utf-8\"}],[\"$\",\"title\",\"2\",{\"children\":\"Plinth — Web Companion\"}],[\"$\",\"meta\",\"3\",{\"name\":\"description\",\"content\":\"Static, offline-first web companion for Plinth: open-licensed seeded courses that teach before testing.\"}],[\"$\",\"link\",\"4\",{\"rel\":\"icon\",\"href\":\"/icon.svg?f27f036fc26efa80\",\"type\":\"image/svg+xml\",\"sizes\":\"any\"}]]\n3:null\n"])</script></body></html>

@@ -23,6 +23,8 @@ interface LessonPlayerProps {
   nextLessonId?: string;
   /** Overrides the link back to the course (used by imported courses). */
   courseHref?: string;
+  /** Badge text override, e.g. "Your course" for courses added by paste. */
+  sourceLabel?: string;
   /** Builds the link to a lesson by id (used by imported courses). */
   lessonHref?: (lessonId: string) => string;
 }
@@ -40,6 +42,7 @@ export function LessonPlayer({
   nextLessonId,
   courseHref,
   lessonHref,
+  sourceLabel,
 }: LessonPlayerProps) {
   const [sectionIndex, setSectionIndex] = useState(0);
   const [maxUnlockedIndex, setMaxUnlockedIndex] = useState(0);
@@ -123,7 +126,7 @@ export function LessonPlayer({
             Lesson complete
           </span>
           <span className="rounded-full bg-mineral-soft px-3 py-1 font-mono text-xs font-medium text-mineral">
-            {SOURCE_META[courseSource].label}
+            {sourceLabel ?? SOURCE_META[courseSource].label}
           </span>
         </div>
 
@@ -197,7 +200,7 @@ export function LessonPlayer({
           <span>{unitTitle}</span>
         </div>
         <span className="inline-flex items-center gap-1.5 rounded-full bg-mineral-soft px-2.5 py-0.5 font-mono text-[11px] font-medium text-mineral">
-          {SOURCE_META[courseSource].label}
+          {sourceLabel ?? SOURCE_META[courseSource].label}
         </span>
       </div>
 
