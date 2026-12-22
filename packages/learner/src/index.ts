@@ -1,6 +1,8 @@
 import type { Concept, LearnerEvent, LessonRef } from "@learnloop/schema";
 import { createEmptyCard, fsrs, Rating, type Card } from "ts-fsrs";
 
+export * from "./adaptive/index.js";
+
 export type Review = Extract<LearnerEvent, { type: "concept_reviewed" }>;
 export interface Progress {
   learnerId: string;
