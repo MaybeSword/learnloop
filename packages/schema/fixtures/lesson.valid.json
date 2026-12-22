@@ -1,0 +1,57 @@
+{
+  "id": "lesson-what-is-a-fraction",
+  "conceptId": "concept-numerator-denominator",
+  "title": "What is a fraction?",
+  "sections": [
+    { "id": "s-intro", "type": "intro", "content": "A fraction represents a part of a whole." },
+    {
+      "id": "s-why",
+      "type": "why_it_matters",
+      "content": "Fractions let us describe portions precisely, from recipes to measurements."
+    },
+    {
+      "id": "s-example",
+      "type": "example",
+      "content": "If a pizza is cut into 4 slices and you eat 1, you ate 1/4 of the pizza."
+    },
+    {
+      "id": "s-guided",
+      "type": "guided_practice",
+      "exercises": [
+        {
+          "id": "ex-guided-1",
+          "type": "mcq",
+          "prompt": "In 3/4, what is the denominator?",
+          "options": [
+            { "id": "a", "text": "3" },
+            { "id": "b", "text": "4" }
+          ],
+          "correctOptionId": "b"
+        }
+      ]
+    },
+    {
+      "id": "s-test",
+      "type": "test",
+      "exercises": [
+        {
+          "id": "ex-test-1",
+          "type": "true_false",
+          "prompt": "In 1/2, the numerator is 1.",
+          "statement": "The numerator of 1/2 is 1.",
+          "correctAnswer": true
+        }
+      ]
+    },
+    {
+      "id": "s-feedback",
+      "type": "feedback",
+      "content": "Nice work identifying numerators and denominators."
+    },
+    {
+      "id": "s-application",
+      "type": "application",
+      "content": "Try spotting fractions in a recipe you know."
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+[
+  {
+    "id": "ex-mcq",
+    "type": "mcq",
+    "prompt": "Which planet is closest to the sun?",
+    "options": [
+      { "id": "a", "text": "Venus" },
+      { "id": "b", "text": "Mercury" }
+    ],
+    "correctOptionId": "b"
+  },
+  {
+    "id": "ex-true-false",
+    "type": "true_false",
+    "prompt": "True or false?",
+    "statement": "Water boils at 100C at sea level.",
+    "correctAnswer": true
+  },
+  {
+    "id": "ex-cloze",
+    "type": "cloze",
+    "prompt": "Fill in the blank.",
+    "text": "The capital of France is ___.",
+    "blanks": [{ "id": "b1", "answers": ["Paris", "paris"] }]
+  },
+  {
+    "id": "ex-matching",
+    "type": "matching",
+    "prompt": "Match the term to its definition.",
+    "pairs": [
+      { "id": "p1", "left": "Numerator", "right": "Top number of a fraction" },
+      { "id": "p2", "left": "Denominator", "right": "Bottom number of a fraction" }
+    ]
+  },
+  {
+    "id": "ex-ordering",
+    "type": "ordering",
+    "prompt": "Put these steps in order.",
+    "items": [
+      { "id": "i1", "text": "Preheat oven" },
+      { "id": "i2", "text": "Bake" }
+    ],
+    "correctOrder": ["i1", "i2"]
+  },
+  {
+    "id": "ex-short-answer",
+    "type": "short_answer",
+    "prompt": "What is the chemical symbol for gold?",
+    "acceptedAnswers": ["Au"],
+    "caseSensitive": false
+  },
+  {
+    "id": "ex-flashcard",
+    "type": "flashcard",
+    "prompt": "Review this card.",
+    "front": "Mitochondria",
+    "back": "The powerhouse of the cell"
+  },
+  {
+    "id": "ex-diagram",
+    "type": "diagram",
+    "prompt": "Label the diagram.",
+    "imageUrl": "https://example.org/cell.png",
+    "labels": [{ "id": "l1", "targetX": 0.5, "targetY": 0.3, "answer": "Nucleus" }]
+  },
+  {
+    "id": "ex-math-input",
+    "type": "math_input",
+    "prompt": "Simplify 2x + 2x.",
+    "expectedExpression": "4x",
+    "tolerance": 0
+  },
+  {
+    "id": "ex-code-completion",
+    "type": "code_completion",
+    "prompt": "Complete the function to add two numbers.",
+    "language": "typescript",
+    "starterCode": "function add(a: number, b: number) { /* ... */ }",
+    "tests": [{ "id": "t1", "code": "expect(add(2, 3)).toBe(5)" }]
+  },
+  {
+    "id": "ex-scenario",
+    "type": "scenario",
+    "prompt": "Choose the best response.",
+    "situation": "A user reports a bug in production.",
+    "choices": [
+      { "id": "c1", "text": "Ignore it", "outcome": "The bug worsens." },
+      { "id": "c2", "text": "Investigate and patch", "outcome": "The bug is fixed." }
+    ],
+    "correctChoiceId": "c2"
+  },
+  {
+    "id": "ex-case-study",
+    "type": "case_study",
+    "prompt": "Read the case and answer.",
+    "context": "A small town's water supply becomes contaminated.",
+    "questions": [
+      { "id": "q1", "question": "What should be tested first?", "acceptedAnswers": ["water quality", "the water"] }
+    ]
+  },
+  {
+    "id": "ex-numeric",
+    "type": "numeric",
+    "prompt": "What is 12 * 12?",
+    "correctValue": 144,
+    "tolerance": 0
+  },
+  {
+    "id": "ex-free-text",
+    "type": "free_text",
+    "prompt": "Reflect on what you learned today.",
+    "minLength": 10
+  }
+]

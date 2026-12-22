@@ -1,0 +1,26 @@
+{
+  "id": "lesson-bad-order",
+  "conceptId": "concept-numerator-denominator",
+  "title": "What is a fraction? (bad order)",
+  "sections": [
+    { "id": "s-intro", "type": "intro", "content": "A fraction represents a part of a whole." },
+    {
+      "id": "s-test",
+      "type": "test",
+      "exercises": [
+        {
+          "id": "ex-test-1",
+          "type": "true_false",
+          "prompt": "In 1/2, the numerator is 1.",
+          "statement": "The numerator of 1/2 is 1.",
+          "correctAnswer": true
+        }
+      ]
+    },
+    {
+      "id": "s-example",
+      "type": "example",
+      "content": "If a pizza is cut into 4 slices and you eat 1, you ate 1/4 of the pizza."
+    }
+  ]
+}

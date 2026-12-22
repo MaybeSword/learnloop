@@ -1,0 +1,28 @@
+{
+  "id": "course-fractions",
+  "title": "Understanding Fractions",
+  "description": "A short course on fractions for beginners.",
+  "source": "seeded",
+  "units": [
+    {
+      "id": "unit-basics",
+      "title": "Fraction basics",
+      "concepts": [
+        { "id": "concept-numerator-denominator", "title": "Numerator and denominator" },
+        { "id": "concept-equivalent-fractions", "title": "Equivalent fractions" }
+      ],
+      "lessons": [
+        {
+          "id": "lesson-what-is-a-fraction",
+          "title": "What is a fraction?",
+          "conceptIds": ["concept-numerator-denominator"]
+        },
+        {
+          "id": "lesson-equivalent-fractions",
+          "title": "Equivalent fractions",
+          "conceptIds": ["concept-equivalent-fractions"]
+        }
+      ]
+    }
+  ]
+}
