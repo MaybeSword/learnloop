@@ -1,6 +1,6 @@
 # Wave 3 accuracy eval
 
-Generated: 2026-12-22T18:04:00.217Z
+Generated: 2026-12-22T18:12:56.914Z
 
 - Mode: **mocked** (no live Ollama server was reachable; a deterministic mocked model stood in -- this run is NOT a live-model result)
 - Claims checked: 50 (all generated-content MCQ claims, answer-key-verified against their source)
