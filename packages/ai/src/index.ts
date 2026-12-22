@@ -8,3 +8,4 @@ export * from "./generation/prompts.js";
 export * from "./generation/to-lesson.js";
 export * from "./ollama/ollama-provider.js";
 export * from "./openai/openai-compatible-provider.js";
+export * from "./accuracy/index.js";

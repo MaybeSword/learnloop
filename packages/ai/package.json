@@ -14,6 +14,7 @@
   },
   "dependencies": {
     "zod": "^3.23.0",
+    "mathjs": "^15.0.0",
     "@learnloop/schema": "workspace:*",
     "@learnloop/content": "workspace:*"
   },
